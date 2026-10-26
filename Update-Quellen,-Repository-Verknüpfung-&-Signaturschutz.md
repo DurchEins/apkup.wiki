@@ -1,6 +1,6 @@
 # Update-Quellen, Repository-Verknüpfung & Signaturschutz in ApkUp
 
-Dieses Dokument erklärt, wie die fünf Update-Quellen in ApkUp zusammenarbeiten, wie du eigene GitHub-/GitLab-Projekte verknüpfst und wie ApkUp dich vor fehlerhaften Updates und Signaturkonflikten schützt.
+Dieses Dokument erklärt, wie die fünf Update-Quellen in ApkUp zusammenarbeiten, wie du eigene GitHub-/GitLab-Projekte verknüpfst, wie ApkUp dich vor fehlerhaften Updates und Signaturkonflikten schützt und wie du jede Fehlermeldung selbstständig lösen kannst.
 
 ---
 
@@ -28,7 +28,15 @@ Dieses Dokument erklärt, wie die fünf Update-Quellen in ApkUp zusammenarbeiten
    - [3.8 Typischer Fehler: APKMirror zeigt ein Update an, aber die Webseite meldet „404 Not Found“](#38-typischer-fehler-apkmirror-zeigt-ein-update-an-aber-die-webseite-meldet-404-not-found)
    - [3.9 Typischer Fehler: Google Play Store Download bricht ab (`HTTP 429` oder Kauf-Apps)](#39-typischer-fehler-google-play-store-download-bricht-ab-http-429-oder-kauf-apps)
    - [3.10 Typischer Fehler: GitHub-Updates werden kurzzeitig nicht gefunden (`HTTP 403 Rate Limit`)](#310-typischer-fehler-github-updates-werden-kurzzeitig-nicht-gefunden-http-403-rate-limit)
-4. [🔗 Teil 4: Offizielle Links & Weiterführende Hilfe](#-teil-4-offizielle-links--weiterführende-hilfe)
+4. [🛠️ Teil 4: Häufige Fehlermeldungen & Selbsthilfe (Troubleshooting)](#-teil-4-häufige-fehlermeldungen--selbsthilfe-troubleshooting)
+   - [4.1 DNS-Fehler / Server nicht erreichbar](#41-dns-fehler--server-nicht-erreichbar)
+   - [4.2 Netzwerk-Timeout / Zeitüberschreitung](#42-netzwerk-timeout--zeitüberschreitung)
+   - [4.3 Auth-Fehler & Rate-Limit (HTTP 401 / 403 / 429)](#43-auth-fehler--rate-limit-http-401--403--429)
+   - [4.4 Serverfehler & Nicht gefunden (HTTP 404 / 500 / 502 / 503)](#44-serverfehler--nicht-gefunden-http-404--500--502--503)
+   - [4.5 APKMirror Cloudflare-Schutz & Browser-Fallback](#45-apkmirror-cloudflare-schutz--browser-fallback)
+   - [4.6 Installation fehlgeschlagen & Signaturkonflikte](#46-installation-fehlgeschlagen--signaturkonflikte)
+   - [4.7 Repository-Verknüpfung & Kein passendes APK-Asset](#47-repository-verknüpfung--kein-passendes-apk-asset)
+5. [🔗 Teil 5: Offizielle Links & Weiterführende Hilfe](#-teil-5-offizielle-links--weiterführende-hilfe)
 
 ---
 
@@ -151,8 +159,8 @@ Da die öffentliche Metadaten-Schnittstelle von APKMirror lediglich den Link zur
 2. **Höfliches Rate-Limiting & Cloudflare-Fallback:**
    - Um die Server von APKMirror zu schonen, hält ApkUp zwischen aufeinanderfolgenden Auflösungen automatisch einen Mindestabstand ein.
    - Verlangt die vorgeschaltete Cloudflare-Firewall eine interaktive Sicherheitsprüfung (`HTTP 403`, `HTTP 429` oder Captcha-Challenge), bricht ApkUp nicht mit einem Fehler ab, sondern leitet für diese App automatisch auf den System-Browser weiter.
-3. **Gehärtete `.apkm`-Entpackung:**
-   - Prüft das zentrale ZIP-Verzeichnis vorab auf Vollständigkeit.
+3. **Gehärtete `.apkm`-Entpackung & Format-Erkennung:**
+   - Prüft jede geladene Datei anhand ihrer echten ZIP-Struktur (`AndroidManifest.xml` im Wurzelverzeichnis = klassische Einzel-APK; eingebettete `.apk`-Einträge ohne Wurzel-Manifest = `.apkm` Split-Bundle).
    - Schützt vor **Zip-Slip-Angriffen** (*Path Traversal*), indem Archiv-Einträge mit relativen Pfadsprüngen (`..`) oder Unterordnern strikt abgewiesen werden.
    - Löscht bei unvollständigen Downloads oder Verbindungsabbrüchen sofort alle partiell entpackten Teildateien aus dem Zwischenspeicher.
 
@@ -264,8 +272,91 @@ Die öffentliche Schnittstelle von GitHub erlaubt ohne Anmeldung maximal **60 Ab
 
 ---
 
-<a name="-teil-4-offizielle-links--weiterführende-hilfe"></a>
-## 🔗 Teil 4: Offizielle Links & Weiterführende Hilfe
+<a name="-teil-4-häufige-fehlermeldungen--selbsthilfe-troubleshooting"></a>
+## 🛠️ Teil 4: Häufige Fehlermeldungen & Selbsthilfe (Troubleshooting)
+
+Wenn im Reiter **„Updates“** ein rotes Hinweis-Banner (z. B. *„Prüfung fehlgeschlagen (…) — Wiki-Hilfe ↗“*) oder eine Fehlermeldung beim Herunterladen erscheint, findest du hier die genaue Ursache und **wie du das Problem sofort selbst lösen kannst**.
+
+<a name="41-dns-fehler--server-nicht-erreichbar"></a>
+### 4.1 DNS-Fehler / Server nicht erreichbar
+* **Anzeige in ApkUp:** `<Quelle>-Prüfung fehlgeschlagen (DNS-Fehler)`
+* **Was bedeutet das?** Dein Smartphone konnte den Servernamen der Update-Quelle (z. B. `apkmirror.com`, `apt.izzysoft.de` oder `api.github.com`) nicht in eine Internetadresse auflösen.
+* **So löst du das Problem selbst:**
+  1. **Werbeblocker / Privates DNS prüfen:** Nutzt du *AdGuard*, *RethinkDNS*, *NextDNS*, *Blokada* oder ein *Privates DNS* in den Android-Systemeinstellungen? Manche Filterlisten blockieren versehentlich APKMirror oder GitHub-Server. Schalte den Filter testweise kurz für 1 Minute aus.
+  2. **WLAN / Mobilfunk wechseln:** Schalte kurz das WLAN aus und wieder ein oder wechsle kurz ins Mobilfunknetz, um den DNS-Zwischenspeicher deines Geräts zu leeren.
+
+---
+
+<a name="42-netzwerk-timeout--zeitüberschreitung"></a>
+### 4.2 Netzwerk-Timeout / Zeitüberschreitung
+* **Anzeige in ApkUp:** `<Quelle>-Prüfung fehlgeschlagen (Netzwerk-Timeout)`
+* **Was bedeutet das?** Der Server der Quelle hat innerhalb der Wartezeit nicht schnell genug geantwortet oder die Datenverbindung ist während der Übertragung abgebrochen.
+* **Was macht ApkUp automatisch?** Alle anderen aktivierten Update-Quellen laufen unabhängig weiter und zeigen ihre gefundenen Updates trotzdem sofort an.
+* **So löst du das Problem selbst:**
+  1. **VPN prüfen:** Falls du ein VPN nutzt, wechsle den VPN-Serverstandort oder trenne das VPN kurzzeitig.
+  2. **Einstellung „Nur über WLAN herunterladen“ prüfen:** Wenn du unterwegs im Mobilfunknetz bist, prüfe unter **Setup ➔ Installation & Berechtigungen**, ob der Schalter *„Nur über WLAN herunterladen“* aktiv ist.
+  3. **Erneut prüfen:** Ziehe die Update-Liste nach 1–2 Minuten einfach einmal nach unten (*Pull-to-Refresh*).
+
+---
+
+<a name="43-auth-fehler--rate-limit-http-401--403--429"></a>
+### 4.3 Auth-Fehler & Rate-Limit (HTTP 401 / 403 / 429)
+* **Anzeige in ApkUp:** `Auth-Fehler / HTTP 401`, `HTTP 403` oder `HTTP 429`
+* **Was bedeutet das?** Die Quelle drosselt vorübergehend die Anzahl der anonymen Abfragen (*Rate Limit*) oder ein hinterlegter API-Token ist abgelaufen.
+* **So löst du das Problem selbst (je nach Quelle):**
+  * **Google Play Store (`Auth-Fehler / HTTP 429`):** Die öffentlichen Aurora-Gast-Server sind kurzzeitig ausgelastet. ApkUp wechselt beim nächsten Versuch automatisch auf eine frische Gast-Sitzung – warte einfach 1–2 Minuten und aktualisiere erneut.
+  * **GitHub (`HTTP 403` / `HTTP 401`):** Ohne Token erlaubt GitHub nur 60 Abfragen pro Stunde. Hinterlege unter **Setup ➔ Update-Quellen ➔ GitHub-Token konfigurieren** einen kostenlosen *Personal Access Token* (erhöht das Limit sofort auf **5.000 Abfragen/Stunde**). Bei `HTTP 401` ist dein eingetragener Token abgelaufen oder ungültig – lösche oder erneuere ihn dort.
+  * **GitLab (`HTTP 401` / `HTTP 403`):** Prüfe unter **Setup ➔ Update-Quellen ➔ GitLab-Token konfigurieren**, ob dein Token noch gültig ist und die Berechtigung `read_api` besitzt.
+
+---
+
+<a name="44-serverfehler--nicht-gefunden-http-404--500--502--503"></a>
+### 4.4 Serverfehler & Nicht gefunden (HTTP 404 / 500 / 502 / 503)
+* **Anzeige in ApkUp:** `HTTP 404`, `HTTP 500`, `HTTP 502` oder `HTTP 503`
+* **Was bedeutet das?**
+  * **`HTTP 500 / 502 / 503`:** Der Server der Update-Quelle (z. B. GitHub, Google Play Dispenser oder IzzyOnDroid) hat eine kurzzeitige technische Störung oder wird gerade gewartet.
+  * **`HTTP 404`:** Ein verknüpftes GitHub-/GitLab-Projekt wurde umbenannt/gelöscht oder eine brandneue APKMirror-Seite ist noch in der Moderatoren-Freischaltung (siehe [Abschnitt 3.8](#38-typischer-fehler-apkmirror-zeigt-ein-update-an-aber-die-webseite-meldet-404-not-found)).
+* **So löst du das Problem selbst:**
+  * Bei **`HTTP 5xx`** liegt kein Fehler auf deinem Handy vor – warte einfach ein paar Minuten, bis der Serverbetreiber die Wartung beendet hat.
+  * Bei **`HTTP 404`** auf GitHub/GitLab prüfe im Reiter **„Apps“** über das Link-Symbol der betroffenen App, ob der Repository-Name (`Eigentümer/Projekt`) noch stimmt.
+
+---
+
+<a name="45-apkmirror-cloudflare-schutz--browser-fallback"></a>
+### 4.5 APKMirror Cloudflare-Schutz & Browser-Fallback
+* **Anzeige in ApkUp:** *„APKMirror blockiert den direkten Abruf (Cloudflare-Schutz). Öffne Browser als Fallback…“*
+* **Was bedeutet das?** APKMirror schützt seine Server mit *Cloudflare*. Wenn Cloudflare für deine aktuelle IP-Adresse (oft bei VPN-Nutzung oder nach vielen schnellen Downloads) eine menschliche Bestätigung (*Captcha*) verlangt, darf die App den Download nicht stumm im Hintergrund erzwingen.
+* **So löst du das Problem selbst:**
+  1. **Im geöffneten Browser laden:** Löse im automatisch geöffneten Browser kurz die Cloudflare-Bestätigung – der Download startet dort sofort.
+  2. **Dauerhaft vermeiden:** Deaktiviere bei APKMirror-Downloads ggf. dein VPN oder lade Updates in kleineren Gruppen statt 20 Apps gleichzeitig.
+
+---
+
+<a name="46-installation-fehlgeschlagen--signaturkonflikte"></a>
+### 4.6 Installation fehlgeschlagen & Signaturkonflikte
+* **Anzeige in ApkUp:** *„Installation für <App> fehlgeschlagen“* oder Android-Meldung *„App wurde nicht installiert“*
+* **Häufigste Ursachen & direkte Selbsthilfe:**
+  1. **Abgebrochene Installation ohne erneuten Download fortsetzen:** Wenn du den Android-Installationsdialog versehentlich weggetippt hast, musst du die Datei **nicht** neu herunterladen! Solange die Datei im Cache liegt, zeigt der Button auf der Update-Karte **„Installieren“** (statt *„Aktualisieren“*) an und startet den Installer sofort ohne Wartezeit.
+  2. **Signaturkonflikt (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`):** Die installierte App stammt aus einer anderen Quelle (z. B. F-Droid oder ReVanced) als das Update. Tippe auf die Update-Karte und wähle unter **„Alternative Quellen“** die ursprüngliche Quelle aus (siehe [Abschnitt 3.1](#31-warum-zeigt-apkup-manchmal-ein-warnsymbol-wegen-eines-signaturkonflikts-an)).
+  3. **Fehlende Berechtigung „Unbekannte Apps installieren“:** Öffne **Setup ➔ Erweiterte Einstellungen** und prüfe, ob bei *„Unbekannte Apps installieren“* der grüne Status **„Erteilt ✓“** steht.
+  4. **Speicherplatz voll (`INSTALL_FAILED_INSUFFICIENT_STORAGE`):** Für das Entpacken großer Apps (besonders `.apkm` Split-Bundles) benötigt Android kurzzeitig etwa das Doppelte der Dateigröße an freiem Speicherplatz.
+
+---
+
+<a name="47-repository-verknüpfung--kein-passendes-apk-asset"></a>
+### 4.7 Repository-Verknüpfung & Kein passendes APK-Asset
+* **Anzeige in ApkUp:** *„Kein öffentliches GitHub-Release gefunden“*, *„Keine .apk-Datei im neuesten Release enthalten“* oder *„Kein zur Geräte-Architektur passendes APK-Asset gefunden“*
+* **Was bedeutet das?** Das verknüpfte GitHub-/GitLab-Projekt existiert zwar, aber der Entwickler hat im neuesten Release entweder nur Quellcode (`.zip`/`.tar.gz`) hochgeladen oder ausschließlich APK-Dateien für andere Prozessoren (z. B. nur `x86_64` für PCs statt `arm64-v8a` für Smartphones) bereitgestellt.
+* **So löst du das Problem selbst:**
+  1. Tippe im Reiter **„Apps“** bei der App auf das Link-Symbol und prüfe, ob das offizielle Haupt-Repository des Entwicklers eingetragen ist.
+  2. Falls der Entwickler auf GitHub keine fertigen `.apk`-Dateien mehr anhängt, entferne die manuelle Verknüpfung, damit ApkUp die App stattdessen über **IzzyOnDroid**, **APKMirror** oder den **Google Play Store** aktualisiert.
+
+[⬆️ Zurück zum Inhaltsverzeichnis](#-inhaltsverzeichnis)
+
+---
+
+<a name="-teil-5-offizielle-links--weiterführende-hilfe"></a>
+## 🔗 Teil 5: Offizielle Links & Weiterführende Hilfe
 
 Hier findest du weiterführende Informationen und offizielle Dokumentationen zu allen unterstützten Update-Quellen und Sicherheitsmechanismen:
 
