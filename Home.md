@@ -1,38 +1,38 @@
-# 📖 Willkommen im offiziellen ApkUp Wiki
+# 📖 Welcome to the Official ApkUp Wiki
 
-Willkommen in der zentralen Wissensdatenbank und Dokumentation von **ApkUp**!  
-Jeder Leitfaden in diesem Wiki ist **zweistufig aufgebaut**:
-- 🟢 **Teil 1 (Für alle verständlich erklärt):** Schritt-für-Schritt-Anleitungen in einfacher, klarer Alltagssprache ohne Fachchinesisch.
-- 💻 **Teil 2 (Technische Dokumentation für Experten & Profis):** Tiefgehende Erklärungen zu Architektur, Sicherheitsmechanismen, Kryptografie und Android-System-Schnittstellen.
-- ❓ **Teil 3 & 4 (Ausführliche FAQs, Fehlerbehebung & Offizielle Links):** Lösungen für typische Stolpersteine aus der Praxis sowie weiterführende Hilfe.
-
----
-
-## 📚 Verfügbare Handbücher & Leitfäden
-
-### 1. [⚡ Shizuku & Stille Hintergrund-Installationen](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Hintergrund-Installation)
-- **Für Einsteiger:** Was ist Shizuku, warum erspart es dir das Bestätigen jedes einzelnen Updates und wie richtest du es in 2 Minuten komplett ohne Root und ohne PC ein?
-- **Für Experten:** Dual-Path-Installations-Pipeline, Binder-IPC, `pm install-create -r -i com.android.vending` (Play-Store-Attribution) und Android 14+ Background Activity Launch (BAL) Resilienz.
-- **Praxis-Hilfe:** Lösungen für Xiaomi/HyperOS, Samsung und OnePlus, wenn das Drahtlose Debugging hängt oder Shizuku im Hintergrund beendet wird.
+Welcome to the central knowledge base and documentation for **ApkUp**!  
+Every guide in this Wiki follows a **multi-level structure**:
+- 🟢 **Part 1 (Explained Simply for Everyone):** Step-by-step instructions in plain, everyday language without technical jargon.
+- 💻 **Part 2 (Technical Documentation for Experts & Power Users):** Deep-dive explanations covering architecture, security mechanisms, cryptography, and Android system interfaces.
+- ❓ **Part 3 & 4 (Comprehensive FAQs, Troubleshooting & Official Links):** Practical solutions for common real-world pitfalls and further resources.
 
 ---
 
-### 2. [🌐 Update-Quellen, Repository-Verknüpfung & Signaturschutz](https://github.com/DurchEins/apkup/wiki/Update-Quellen,-Repository-Verknüpfung-&-Signaturschutz)
-- **Für Einsteiger:** Überblick über alle 5 Quellen (*Google Play Store, APKMirror, IzzyOnDroid, GitHub, GitLab*), der direkte In-App-Download von APKMirror, wie die digitale App-Signatur dich vor gefälschten Updates schützt und wie du eigene GitHub-/GitLab-Projekte verknüpfst.
-- **Für Experten:** Parallele Multi-Source-Aggregation, kryptografische SHA-1/SHA-256-Zertifikatsprüfung, gehärtete `.apkm`-Split-Entpackung (Zip-Slip-Schutz) und automatische HTTP-429-Sitzungsrotation für den Google Play Store.
-- **Praxis-Hilfe:** Was tun bei `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, APKMirror `404 Not Found` oder GitHub Rate-Limits?
+## 📚 Available Guides & Manuals
+
+### 1. [⚡ Shizuku & Silent Background Installations](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation)
+- **For Beginners:** What is Shizuku, why does it save you from confirming every single update manually, and how do you set it up in 2 minutes completely without Root and without a PC?
+- **For Experts:** Dual-path installation pipeline, Binder IPC, `pm install-create -r -i com.android.vending` (Play Store attribution), and Android 14+ Background Activity Launch (BAL) resilience.
+- **Practical Help:** Solutions for Xiaomi/HyperOS, Samsung, and OnePlus when Wireless Debugging hangs or Shizuku gets killed in the background.
 
 ---
 
-### 3. [🛠️ App-Verwaltung, Filter, Hintergrund-Prüfung & Backup/Restore](https://github.com/DurchEins/apkup/wiki/App-Verwaltung,-Filter,-Hintergrund-Prüfung-&-Backup)
-- **Für Einsteiger:** Der Unterschied zwischen *„Diese Version überspringen“* und *„App dauerhaft ignorieren“*, Umgang mit vorinstallierten System-Apps, automatische Update-Suche im Hintergrund und wie du deine Einstellungen auf ein neues Smartphone überträgst.
-- **Für Experten:** Paketweiter Ausschluss vs. `versionCode`-Pinning, energiesparende Job-Planung via Android `WorkManager`, persistenter Update-Snapshot-Cache und das JSON-Sicherungsformat über das Android Storage Access Framework (SAF).
-- **Praxis-Hilfe:** Warum kommen keine Hintergrund-Benachrichtigungen an (Android 13+ Berechtigung & Hersteller-Akku-Optimierung) und wie bearbeitet man die `.json`-Backup-Datei fehlerfrei im Texteditor?
+### 2. [🌐 Update Sources, Repository Linking & Signature Protection](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection)
+- **For Beginners:** Overview of all 5 sources (*Google Play Store, APKMirror, IzzyOnDroid, GitHub, GitLab*), direct in-app downloads from APKMirror, how digital app signatures protect you against tampered updates, and how to link custom GitHub/GitLab projects.
+- **For Experts:** Parallel multi-source aggregation, cryptographic SHA-1/SHA-256 certificate verification, hardened `.apkm` split extraction (Zip-Slip protection), and automatic HTTP 429 session rotation for the Google Play Store.
+- **Practical Help:** What to do on `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, APKMirror `404 Not Found`, GitHub rate limits, or source check errors (`DNS`, `Timeout`, `HTTP 401/403/429/5xx`).
 
 ---
 
-## 🔗 Schnelleinstieg & Projekt-Links
-- 🏠 **[Zurück zur ApkUp Projekt-Startseite (README)](https://github.com/DurchEins/apkup)**
-- 📦 **[Neueste ApkUp Version herunterladen (GitHub Releases)](https://github.com/DurchEins/apkup/releases)**
-- 🐛 **[Fehler melden oder Idee vorschlagen (GitHub Issues)](https://github.com/DurchEins/apkup/issues)**
-- 🛡️ **[Sicherheitsrichtlinie (SECURITY.md)](https://github.com/DurchEins/apkup/blob/main/SECURITY.md)**
+### 3. [🛠️ App Management, Filters, Background Checks & Backup/Restore](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup)
+- **For Beginners:** The difference between *"Skip this version"* and *"Ignore app permanently"*, handling pre-installed system apps, automatic background update checks, and how to transfer your settings to a new phone.
+- **For Experts:** Package-wide exclusion vs. `versionCode` pinning, battery-friendly job scheduling via Android `WorkManager`, persistent update snapshot cache, and the JSON backup format using the Android Storage Access Framework (SAF).
+- **Practical Help:** Why background notifications might not arrive (Android 13+ permission & OEM battery optimization) and how to safely edit the `.json` backup file in a text editor.
+
+---
+
+## 🔗 Quick Start & Project Links
+- 🏠 **[Back to the ApkUp Project Homepage (README)](https://github.com/DurchEins/apkup)**
+- 📦 **[Download the Latest ApkUp Version (GitHub Releases)](https://github.com/DurchEins/apkup/releases)**
+- 🐛 **[Report a Bug or Suggest a Feature (GitHub Issues)](https://github.com/DurchEins/apkup/issues)**
+- 🛡️ **[Security Policy (SECURITY.md)](https://github.com/DurchEins/apkup/blob/main/SECURITY.md)**

@@ -1,25 +1,25 @@
 ### 📖 ApkUp Wiki
-* 🏠 **[Startseite (Übersicht)](https://github.com/DurchEins/apkup/wiki)**
+* 🏠 **[Home (Overview)](https://github.com/DurchEins/apkup/wiki)**
 
 ---
 
-### 📚 Handbücher
-* ⚡ **[1. Shizuku & Hintergrund-Installation](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Hintergrund-Installation)**
-  * [🟢 Leicht erklärt](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Hintergrund-Installation#-teil-1-f%C3%BCr-alle-verst%C3%A4ndlich-erkl%C3%A4rt-leichte-sprache)
-  * [💻 Für Experten](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Hintergrund-Installation#-teil-2-technische-dokumentation-f%C3%BCr-experten--profis)
-  * [❓ FAQ & Fehlerhilfe](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Hintergrund-Installation#-teil-3-ausf%C3%BChrliche-h%C3%A4ufige-fragen-faq--typische-fehlerbilder)
-* 🌐 **[2. Update-Quellen & Signaturschutz](https://github.com/DurchEins/apkup/wiki/Update-Quellen,-Repository-Verknüpfung-&-Signaturschutz)**
-  * [🟢 Leicht erklärt](https://github.com/DurchEins/apkup/wiki/Update-Quellen,-Repository-Verknüpfung-&-Signaturschutz#-teil-1-f%C3%BCr-alle-verst%C3%A4ndlich-erkl%C3%A4rt-leichte-sprache)
-  * [💻 Für Experten](https://github.com/DurchEins/apkup/wiki/Update-Quellen,-Repository-Verknüpfung-&-Signaturschutz#-teil-2-technische-dokumentation-f%C3%BCr-experten--profis)
-  * [❓ FAQ & Fehlerhilfe](https://github.com/DurchEins/apkup/wiki/Update-Quellen,-Repository-Verknüpfung-&-Signaturschutz#-teil-3-ausf%C3%BChrliche-h%C3%A4ufige-fragen-faq--typische-fehlerbilder)
-  * [🛠️ Selbsthilfe-Katalog](https://github.com/DurchEins/apkup/wiki/Update-Quellen,-Repository-Verknüpfung-&-Signaturschutz#-teil-4-h%C3%A4ufige-fehlermeldungen--selbsthilfe-troubleshooting)
-* 🛠️ **[3. App-Verwaltung & Backup](https://github.com/DurchEins/apkup/wiki/App-Verwaltung,-Filter,-Hintergrund-Prüfung-&-Backup)**
-  * [🟢 Leicht erklärt](https://github.com/DurchEins/apkup/wiki/App-Verwaltung,-Filter,-Hintergrund-Prüfung-&-Backup#-teil-1-f%C3%BCr-alle-verst%C3%A4ndlich-erkl%C3%A4rt-leichte-sprache)
-  * [💻 Für Experten](https://github.com/DurchEins/apkup/wiki/App-Verwaltung,-Filter,-Hintergrund-Prüfung-&-Backup#-teil-2-technische-dokumentation-f%C3%BCr-experten--profis)
-  * [❓ FAQ & Fehlerhilfe](https://github.com/DurchEins/apkup/wiki/App-Verwaltung,-Filter,-Hintergrund-Prüfung-&-Backup#-teil-3-ausf%C3%BChrliche-h%C3%A4ufige-fragen-faq--typische-fehlerbilder)
+### 📚 Guides
+* ⚡ **[1. Shizuku & Background Install](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation)**
+  * [🟢 Explained Simply](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation#-part-1-explained-simply-for-everyone-plain-language)
+  * [💻 For Experts](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation#-part-2-technical-documentation-for-experts--power-users)
+  * [❓ FAQ & Troubleshooting](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation#-part-3-comprehensive-frequently-asked-questions-faq--common-issues)
+* 🌐 **[2. Update Sources & Signatures](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection)**
+  * [🟢 Explained Simply](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection#-part-1-explained-simply-for-everyone-plain-language)
+  * [💻 For Experts](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection#-part-2-technical-documentation-for-experts--power-users)
+  * [❓ FAQ & Common Issues](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection#-part-3-comprehensive-frequently-asked-questions-faq--common-issues)
+  * [🛠️ Self-Help Catalog](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection#-part-4-common-error-messages--self-help-troubleshooting)
+* 🛠️ **[3. App Management & Backup](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup)**
+  * [🟢 Explained Simply](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup#-part-1-explained-simply-for-everyone-plain-language)
+  * [💻 For Experts](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup#-part-2-technical-documentation-for-experts--power-users)
+  * [❓ FAQ & Troubleshooting](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup#-part-3-comprehensive-frequently-asked-questions-faq--common-issues)
 
 ---
 
-### 🔗 Projekt
+### 🔗 Project
 * 📦 **[GitHub Releases](https://github.com/DurchEins/apkup/releases)**
 * 🐛 **[Issues & Feedback](https://github.com/DurchEins/apkup/issues)**
