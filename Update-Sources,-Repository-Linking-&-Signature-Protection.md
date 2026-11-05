@@ -1,4 +1,4 @@
-# Update Sources, Repository Linking & Signature Protection in ApkUp
+﻿# Update Sources, Repository Linking & Signature Protection in ApkUp
 
 This document explains how the five update sources work together in ApkUp, how you can link custom GitHub/GitLab projects, how ApkUp protects you against faulty updates and signature conflicts, and how to resolve any error message on your own.
 
@@ -163,6 +163,7 @@ When scanning installed packages via the Android `PackageManager` (`GET_SIGNING_
 
 <a id="23-direct-apkmirror-resolution--hardened-apkm-split-extraction"></a>
 <a name="23-direct-apkmirror-resolution--hardened-apkm-split-extraction"></a>
+<a id="23-direct-apkmirror-resolution--hardened-apkm-split-extraction"></a>
 <a id="23-direkte-apkmirror-auflösung--sichere-apkm-split-extraktion"></a>
 ### 2.3 Direct APKMirror Resolution & Hardened `.apkm` Split Extraction
 Because APKMirror's public metadata endpoint only returns a link to the web variant page, ApkUp uses a three-stage link resolver with built-in safeguards for direct downloads:
@@ -196,6 +197,7 @@ For anonymous Google Play queries, ApkUp uses temporary guest sessions via the A
 
 <a id="25-three-tier-repository-resolution-for-github--gitlab"></a>
 <a name="25-three-tier-repository-resolution-for-github--gitlab"></a>
+<a id="25-three-tier-repository-resolution-for-github--gitlab"></a>
 <a id="24-open-source--entwickler-quellen-github-gitlab-izzyondroid"></a>
 ### 2.5 Three-Tier Repository Resolution for GitHub & GitLab
 To map an Android package name (e.g., `org.schabi.newpipe`) to the right project on GitHub or GitLab, ApkUp uses a three-tier priority cascade:
@@ -214,6 +216,7 @@ To map an Android package name (e.g., `org.schabi.newpipe`) to the right project
 
 <a id="31-why-does-apkup-sometimes-show-a-warning-icon-for-a-signature-conflict"></a>
 <a name="31-why-does-apkup-sometimes-show-a-warning-icon-for-a-signature-conflict"></a>
+<a id="31-why-does-apkup-sometimes-show-a-warning-icon-for-a-signature-conflict"></a>
 <a id="31-warum-zeigt-apkup-manchmal-ein-warnsymbol-wegen-eines-signaturkonflikts-an"></a>
 ### 3.1 Why does ApkUp sometimes show a warning icon for a "Signature Conflict"?
 If you originally installed an app via **F-Droid**, that app was usually compiled and signed by F-Droid's build servers using F-Droid's own cryptographic key. When the developer publishes an update on **GitHub** or the **Google Play Store**, they sign it with their personal developer key.
@@ -276,6 +279,7 @@ If the Android system aborts during installation and reports *"App not installed
 
 <a id="38-common-error-apkmirror-shows-an-update-but-the-webpage-says-404-not-found"></a>
 <a name="38-common-error-apkmirror-shows-an-update-but-the-webpage-says-404-not-found"></a>
+<a id="38-common-error-apkmirror-shows-an-update-but-the-webpage-says-404-not-found"></a>
 <a id="38-typischer-fehler-apkmirror-zeigt-ein-update-an-aber-die-webseite-meldet-404-not-found"></a>
 ### 3.8 Common Error: APKMirror shows an update, but the webpage says "404 Not Found"
 This is a well-known behavior of APKMirror's backend infrastructure:
@@ -286,6 +290,7 @@ This is a well-known behavior of APKMirror's backend infrastructure:
 
 <a id="39-common-error-google-play-store-download-fails-http-429-or-paid-apps"></a>
 <a name="39-common-error-google-play-store-download-fails-http-429-or-paid-apps"></a>
+<a id="39-common-error-google-play-store-download-fails-http-429-or-paid-apps"></a>
 <a id="39-typischer-fehler-google-play-store-download-bricht-ab-http-429-oder-kauf-apps"></a>
 ### 3.9 Common Error: Google Play Store download fails (`HTTP 429` or Paid Apps)
 When downloading from the Google Play Store via the anonymous guest session, there are two common scenarios:
@@ -296,6 +301,7 @@ When downloading from the Google Play Store via the anonymous guest session, the
 
 <a id="310-common-error-github-updates-are-temporarily-not-found-http-403-rate-limit"></a>
 <a name="310-common-error-github-updates-are-temporarily-not-found-http-403-rate-limit"></a>
+<a id="310-common-error-github-updates-are-temporarily-not-found-http-403-rate-limit"></a>
 <a id="310-typischer-fehler-github-updates-werden-kurzzeitig-nicht-gefunden-http-403-rate-limit"></a>
 ### 3.10 Common Error: GitHub updates are temporarily not found (`HTTP 403 Rate Limit`)
 GitHub's public API allows a maximum of **60 unauthenticated requests per hour per IP address**.
@@ -308,6 +314,8 @@ GitHub's public API allows a maximum of **60 unauthenticated requests per hour p
 
 <a id="-part-4-common-error-messages--self-help-troubleshooting"></a>
 <a name="-part-4-common-error-messages--self-help-troubleshooting"></a>
+<a id="part-4-common-error-messages--self-help-troubleshooting"></a>
+<a id="-part-4-common-error-messages--self-help-troubleshooting"></a>
 <a id="-teil-4-häufige-fehlermeldungen--selbsthilfe-troubleshooting"></a>
 ## 🛠️ Part 4: Common Error Messages & Self-Help (Troubleshooting)
 
@@ -315,6 +323,7 @@ Whenever a red warning banner appears in the **"Updates"** tab (e.g., *"Check fa
 
 <a id="41-dns-error--server-unreachable"></a>
 <a name="41-dns-error--server-unreachable"></a>
+<a id="41-dns-error--server-unreachable"></a>
 <a id="41-dns-fehler--server-nicht-erreichbar"></a>
 ### 4.1 DNS Error / Server Unreachable
 * **Displayed in ApkUp:** `<Source> check failed (DNS error)`
@@ -327,6 +336,7 @@ Whenever a red warning banner appears in the **"Updates"** tab (e.g., *"Check fa
 
 <a id="42-network-timeout--connection-timed-out"></a>
 <a name="42-network-timeout--connection-timed-out"></a>
+<a id="42-network-timeout--connection-timed-out"></a>
 <a id="42-netzwerk-timeout--zeitüberschreitung"></a>
 ### 4.2 Network Timeout / Connection Timed Out
 * **Displayed in ApkUp:** `<Source> check failed (Network timeout)`
@@ -341,6 +351,7 @@ Whenever a red warning banner appears in the **"Updates"** tab (e.g., *"Check fa
 
 <a id="43-auth-error--rate-limit-http-401--403--429"></a>
 <a name="43-auth-error--rate-limit-http-401--403--429"></a>
+<a id="43-auth-error--rate-limit-http-401--403--429"></a>
 <a id="43-auth-fehler--rate-limit-http-401--403--429"></a>
 ### 4.3 Auth Error & Rate Limit (HTTP 401 / 403 / 429)
 * **Displayed in ApkUp:** `Auth error / HTTP 401`, `HTTP 403`, or `HTTP 429`
@@ -354,6 +365,7 @@ Whenever a red warning banner appears in the **"Updates"** tab (e.g., *"Check fa
 
 <a id="44-server-error--not-found-http-404--500--502--503"></a>
 <a name="44-server-error--not-found-http-404--500--502--503"></a>
+<a id="44-server-error--not-found-http-404--500--502--503"></a>
 <a id="44-serverfehler--nicht-gefunden-http-404--500--502--503"></a>
 ### 4.4 Server Error & Not Found (HTTP 404 / 500 / 502 / 503)
 * **Displayed in ApkUp:** `HTTP 404`, `HTTP 500`, `HTTP 502`, or `HTTP 503`
@@ -368,6 +380,7 @@ Whenever a red warning banner appears in the **"Updates"** tab (e.g., *"Check fa
 
 <a id="45-apkmirror-cloudflare-protection--browser-fallback"></a>
 <a name="45-apkmirror-cloudflare-protection--browser-fallback"></a>
+<a id="45-apkmirror-cloudflare-protection--browser-fallback"></a>
 <a id="45-apkmirror-cloudflare-schutz--browser-fallback"></a>
 ### 4.5 APKMirror Cloudflare Protection & Browser Fallback
 * **Displayed in ApkUp:** *"APKMirror blocked direct access (Cloudflare protection). Opening browser fallback…"*
@@ -380,6 +393,7 @@ Whenever a red warning banner appears in the **"Updates"** tab (e.g., *"Check fa
 
 <a id="46-installation-failed--signature-conflicts"></a>
 <a name="46-installation-failed--signature-conflicts"></a>
+<a id="46-installation-failed--signature-conflicts"></a>
 <a id="46-installation-fehlgeschlagen--signaturkonflikte"></a>
 ### 4.6 Installation Failed & Signature Conflicts
 * **Displayed in ApkUp:** *"Installation failed for <App>"* or Android message *"App not installed"*
@@ -393,6 +407,7 @@ Whenever a red warning banner appears in the **"Updates"** tab (e.g., *"Check fa
 
 <a id="47-repository-linking--no-matching-apk-asset"></a>
 <a name="47-repository-linking--no-matching-apk-asset"></a>
+<a id="47-repository-linking--no-matching-apk-asset"></a>
 <a id="47-repository-verknüpfung--kein-passendes-apk-asset"></a>
 ### 4.7 Repository Linking & No Matching APK Asset
 * **Displayed in ApkUp:** *"No public GitHub release found"*, *"No .apk asset attached to latest release"*, or *"No APK asset matching device ABI"*

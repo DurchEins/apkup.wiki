@@ -3,20 +3,24 @@
 
 ---
 
-### 📚 Guides
-* ⚡ **[1. Shizuku & Background Install](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation)**
-  * [🟢 Explained Simply](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation#-part-1-explained-simply-for-everyone-plain-language)
-  * [💻 For Experts](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation#-part-2-technical-documentation-for-experts--power-users)
-  * [❓ FAQ & Troubleshooting](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation#-part-3-comprehensive-frequently-asked-questions-faq--common-issues)
+### 📚 Core Guides
+* ⚡ **[1. Shizuku & Silent Install](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation)**
+  * [⚡ Quick Setup (Setting up Shizuku)](https://github.com/DurchEins/apkup/wiki/Setting-up-Shizuku)
 * 🌐 **[2. Update Sources & Signatures](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection)**
-  * [🟢 Explained Simply](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection#-part-1-explained-simply-for-everyone-plain-language)
-  * [💻 For Experts](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection#-part-2-technical-documentation-for-experts--power-users)
-  * [❓ FAQ & Common Issues](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection#-part-3-comprehensive-frequently-asked-questions-faq--common-issues)
-  * [🛠️ Self-Help Catalog](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection#-part-4-common-error-messages--self-help-troubleshooting)
+  * [🔑 Configuring GitHub & GitLab Tokens](https://github.com/DurchEins/apkup/wiki/Configuring-GitHub-&-GitLab-Tokens)
+  * [📦 F-Droid & Index V2 Repositories](https://github.com/DurchEins/apkup/wiki/F-Droid-&-Index-V2-Repositories)
 * 🛠️ **[3. App Management & Backup](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup)**
-  * [🟢 Explained Simply](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup#-part-1-explained-simply-for-everyone-plain-language)
-  * [💻 For Experts](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup#-part-2-technical-documentation-for-experts--power-users)
-  * [❓ FAQ & Troubleshooting](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup#-part-3-comprehensive-frequently-asked-questions-faq--common-issues)
+  * [🔄 Obtainium Migration & Sync Guide](https://github.com/DurchEins/apkup/wiki/Obtainium-Migration-&-Sync-Guide)
+
+---
+
+### 🛠️ Troubleshooting & Errors
+* 🚨 **[Troubleshooting Source Errors](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors)**
+  * [DNS & Host Resolution](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors#2-network--connectivity-issues-dns--timeouts)
+  * [Timeouts & Connectivity](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors#connection-timeout-sockettimeoutexception)
+  * [Rate Limits & Auth (HTTP 401/403/429)](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors#3-authentication--rate-limits-http-401-403-429)
+  * [Signature Incompatibilities](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors#6-installation--signature-conflicts-install_failed_update_incompatible)
+  * [APKMirror Cloudflare Challenges](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors#5-apkmirror-cloudflare-challenges--browser-fallback)
 
 ---
 
