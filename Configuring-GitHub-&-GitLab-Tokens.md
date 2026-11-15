@@ -1,6 +1,6 @@
-# 🔑 Configuring GitHub & GitLab Personal Access Tokens
+# 🔑 Configuring GitHub, GitLab & Codeberg Personal Access Tokens
 
-By default, ApkUp accesses public developer repositories on GitHub and GitLab anonymously. However, for active users and repositories with frequent releases, adding your own **Personal Access Token (PAT)** provides massive reliability improvements.
+By default, ApkUp accesses public developer repositories on GitHub, GitLab, and Codeberg / Forgejo anonymously. However, for active users, private repositories, or hosts with strict rate limits, adding your own **Personal Access Token (PAT)** provides maximum reliability.
 
 ---
 
@@ -9,9 +9,10 @@ By default, ApkUp accesses public developer repositories on GitHub and GitLab an
 * [1. Why Do I Need an Access Token?](#1-why-do-i-need-an-access-token)
 * [2. How to Generate a GitHub Personal Access Token](#2-how-to-generate-a-github-personal-access-token)
 * [3. How to Generate a GitLab Personal Access Token](#3-how-to-generate-a-gitlab-personal-access-token)
-* [4. Adding and Testing Tokens in ApkUp](#4-adding-and-testing-tokens-in-apkup)
-* [5. Multi-Level GitLab Subgroups (`group/subgroup/project`)](#5-multi-level-gitlab-subgroups-groupsubgroupproject)
-* [6. Privacy & Security FAQ](#6-privacy--security-faq)
+* [4. How to Generate a Codeberg / Forgejo Access Token](#4-how-to-generate-a-codeberg--forgejo-access-token)
+* [5. Adding and Testing Tokens in ApkUp](#5-adding-and-testing-tokens-in-apkup)
+* [6. Multi-Level GitLab Subgroups (`group/subgroup/project`)](#6-multi-level-gitlab-subgroups-groupsubgroupproject)
+* [7. Privacy & Security FAQ](#7-privacy--security-faq)
 
 ---
 
@@ -21,7 +22,7 @@ By default, ApkUp accesses public developer repositories on GitHub and GitLab an
 GitHub strictly restricts anonymous API requests to **60 requests per hour per public IP address**.
 * If you track 15–20 apps hosted on GitHub, checking for updates twice quickly exhausts this quota.
 * If you use a VPN or public Wi-Fi, other users sharing that IP also consume your quota, leading to immediate `HTTP 403 API rate limit exceeded` errors.
-* Adding a **free** GitHub Personal Access Token raises your limit immediately to **5,000 requests per hour**.
+* Adding a **free** GitHub Personal Access Token raises your limit immediately to **5,000 requests per hour** **and enables batched GitHub GraphQL queries** (checking up to 20 repositories in a single API call instead of one REST request per app).
 
 ### GitLab: Private Repositories & Subgroups
 While public GitLab projects can often be browsed anonymously, many developers and organizations host repositories under multi-level subgroups or private team workspaces. A GitLab token ensures ApkUp can query release tags and asset URLs reliably.
@@ -58,24 +59,31 @@ You can generate a free token in less than 2 minutes:
 
 ---
 
-## 4. Adding and Testing Tokens in ApkUp
+## 4. How to Generate a Codeberg / Forgejo Access Token
 
-ApkUp includes a built-in token validator with one-tap testing:
+Starting with **v1.43.0+**, ApkUp supports Codeberg (`codeberg.org`) and self-hosted Forgejo instances via the v1 Releases REST API:
 
-1. Open **ApkUp** on your device.
-2. Tap the **Settings** tab.
-3. Open the **Sources** or **Network & Access Tokens** section.
-4. Paste your token into the respective field:
-   * **GitHub Token:** Paste your `ghp_...` token.
-   * **GitLab Token:** Paste your `glpat_...` token.
-5. Tap the **Test Token** (🔑) button right next to the input field:
-   * 🟢 **Success:** ApkUp connects to the API and displays your current remaining rate limit (e.g., `5,000 / 5,000 requests remaining`).
-   * 🔴 **Failure:** An error message indicates whether the token was mistyped, expired, or lacked the required permissions.
-6. Tap **Save**. Your token is now active for all background and manual update checks!
+1. Sign in to your account at **[codeberg.org](https://codeberg.org)** (or open **Create token on Codeberg** directly from ApkUp's Codeberg bottom sheet).
+2. Navigate to **Settings ➔ Applications** (`https://codeberg.org/user/settings/applications`).
+3. Under **Generate New Token**, enter a name (e.g., `ApkUp-Updater`).
+4. Select minimal read permissions (`read:repository` for private repos; public repos require no extra scopes).
+5. Click **Generate Token** and copy the resulting string into ApkUp.
 
 ---
 
-## 5. Multi-Level GitLab Subgroups (`group/subgroup/project`)
+## 5. Adding and Testing Tokens in ApkUp
+
+ApkUp includes a built-in token validator in unified Setup bottom sheets:
+
+1. Open **ApkUp** on your device and go to the **Setup** tab.
+2. Enable **GitHub**, **GitLab**, or **Codeberg** and tap the row to open its bottom sheet.
+3. Paste your personal access token into the input field.
+4. Tap **Test Token** to verify connectivity and inspect remaining API quotas directly before saving.
+5. Tap **Save**. Your token is active immediately for both manual and background checks.
+
+---
+
+## 6. Multi-Level GitLab Subgroups (`group/subgroup/project`)
 
 Starting in **ApkUp v1.40.1+**, the GitLab repository resolver supports arbitrary nested subgroup paths.
 
@@ -88,13 +96,13 @@ ApkUp automatically URL-encodes nested subgroup slugs (`enterprise%2Fdivision%2F
 
 ---
 
-## 6. Privacy & Security FAQ
+## 7. Privacy & Security FAQ
 
 ### Where are my tokens stored?
-Your tokens are stored exclusively on your device in Android's private, sandbox-isolated application storage (via encrypted shared preferences).
+Your tokens are stored exclusively on your device in Android's private, sandbox-isolated application storage encrypted at rest via **Google Tink (`AES-256-GCM`)** backed by the Android Keystore (`SecurePrefsStore`), with cloud backup disabled (`allowBackup="false"`).
 
 ### Does ApkUp transmit my tokens to any third-party server?
-**Never.** ApkUp communicates directly with `api.github.com` and `gitlab.com` via HTTPS. There are no intermediate telemetry, analytics, or proxy servers.
+**Never.** ApkUp enforces strict host isolation: your GitHub token is sent exclusively to `api.github.com`, your GitLab token exclusively to `gitlab.com`, and your Codeberg token exclusively to `codeberg.org` / `*.codeberg.org` over HTTPS (tokens are stripped automatically on cross-host redirects and are never sent to third-party custom domains). There are no intermediate telemetry, analytics, or proxy servers.
 
 ### Can a token be revoked?
-Yes, at any time. Simply visit your GitHub or GitLab token management settings and click **Revoke** or **Delete**.
+Yes, at any time. Simply visit your GitHub, GitLab, or Codeberg token management settings and click **Revoke** or **Delete**.

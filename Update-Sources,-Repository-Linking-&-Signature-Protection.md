@@ -50,15 +50,16 @@ This document explains how the five update sources work together in ApkUp, how y
 <a id="11-which-update-sources-does-apkup-search"></a>
 <a name="11-which-update-sources-does-apkup-search"></a>
 ### 1.1 Which update sources does ApkUp search?
-ApkUp combines five of the most important and secure sources for Android apps under a single unified interface. You can enable or disable each source individually in the settings:
+ApkUp combines seven open and mainstream distribution channels under a single unified interface. You can enable or disable each source individually in **Setup**:
 
 | Source | What it is best for | Key highlight in ApkUp |
 | :--- | :--- | :--- |
 | **Google Play Store** | All regular everyday apps (messengers, browsers, tools). | Works completely anonymously without requiring a personal Google account. |
-| **APKMirror** | Fast updates for major apps before the Play Store rolls them out to your device. | Automatically verifies that the update matches your CPU architecture, Android version, and screen density. |
-| **IzzyOnDroid** | Free, open-source apps (FOSS) without ads or trackers. | Strict security verification of every single package using cryptographic checksums. |
-| **GitHub** | Popular open-source projects directly from the developer (e.g., NewPipe, Mihon, Seal, Obtainium, ApkUp itself). | Automatically recognizes many popular apps out of the box. |
-| **GitLab** | Projects hosted on GitLab (e.g., Aurora Store, VLC, Briar, F-Droid). | Supports both `gitlab.com` and self-hosted instances. |
+| **APKMirror** | Fast updates for major apps before the Play Store rolls them out to your device. | Automatically verifies architecture, Android version, and signature matching with per-app Cloudflare cooldowns. |
+| **IzzyOnDroid & F-Droid Repos** | Free, open-source apps (FOSS) from IzzyOnDroid, Official F-Droid (`f-droid.org`), NewPipe, Guardian Project, microG, or custom HTTPS repos. | Unified Setup bottom sheet with Index V2 `entry.jar` / `index-v1.jar` certificate verification, pre-pinned presets, and automatic TOFU pinning for custom repos. |
+| **GitHub** | Popular open-source projects directly from the developer (e.g., NewPipe, Mihon, Seal, ApkUp itself). | Built-in catalog + custom repo bindings, optional regex asset filter, and token testing. |
+| **GitLab** | Projects hosted on GitLab (e.g., Aurora Store, VLC, Briar, F-Droid). | Supports `gitlab.com`, self-hosted instances, and nested subgroups. |
+| **Codeberg / Forgejo** | Community-driven FOSS apps (e.g., Gadgetbridge) hosted on Codeberg or Forgejo. | Supports `codeberg.org`, self-hosted Forgejo hosts, and optional access tokens. |
 
 [⬆️ Back to Table of Contents](#-table-of-contents)
 
@@ -199,11 +200,11 @@ For anonymous Google Play queries, ApkUp uses temporary guest sessions via the A
 <a name="25-three-tier-repository-resolution-for-github--gitlab"></a>
 <a id="25-three-tier-repository-resolution-for-github--gitlab"></a>
 <a id="24-open-source--entwickler-quellen-github-gitlab-izzyondroid"></a>
-### 2.5 Three-Tier Repository Resolution for GitHub & GitLab
-To map an Android package name (e.g., `org.schabi.newpipe`) to the right project on GitHub or GitLab, ApkUp uses a three-tier priority cascade:
-1. **Priority 1 – Custom User Mapping:** Projects manually linked by the user in the *Apps* tab (supports full URLs, `owner/repo` shorthand, and self-hosted GitLab domains).
+### 2.5 Three-Tier Repository Resolution for GitHub, GitLab & Codeberg
+To map an Android package name (e.g., `org.schabi.newpipe`) to the right project on GitHub, GitLab, or Codeberg/Forgejo, ApkUp uses a three-tier priority cascade plus intelligent asset selection:
+1. **Priority 1 – Custom User Mapping:** Projects manually linked by the user in the *Apps* tab via the 3-way repository bottom sheet (**GitHub / GitLab / Codeberg**; supports full URLs, `owner/repo` shorthand, self-hosted instances, and an optional live-tested **APK Asset Regex** filter).
 2. **Priority 2 – Built-in Project Catalog:** A curated mapping catalog bundled with ApkUp for well-known open-source apps.
-3. **Priority 3 – Automatic Source Discovery:** While syncing the IzzyOnDroid repository index, ApkUp automatically extracts the official upstream GitHub and GitLab project URLs for your installed apps.
+3. **Priority 3 – Automatic Source Discovery & FOSS Flavor Heuristic:** While syncing F-Droid/IzzyOnDroid indexes, ApkUp automatically discovers upstream source URLs and prefers FOSS flavors for F-Droid-origin apps while deprioritizing `-debug` or store-specific builds.
 
 [⬆️ Back to Table of Contents](#-table-of-contents)
 
@@ -386,7 +387,7 @@ Whenever a red warning banner appears in the **"Updates"** tab (e.g., *"Check fa
 * **Displayed in ApkUp:** *"APKMirror blocked direct access (Cloudflare protection). Opening browser fallback…"*
 * **What does this mean?** APKMirror protects its servers using *Cloudflare*. Whenever Cloudflare demands a human verification challenge (*Captcha*) for your current IP address (common when using a VPN or after many rapid downloads), the app cannot bypass it silently in the background.
 * **How to fix it yourself:**
-  1. **Complete the download in the opened browser:** Briefly solve the Cloudflare challenge in the automatically opened browser tab — the download will start immediately.
+  1. **Complete the in-app WebView or browser check:** When Cloudflare requests verification during a download, ApkUp automatically opens an in-app WebView first (and falls back to your device browser if needed) — briefly complete the check and the download continues immediately.
   2. **Avoid it long-term:** Consider pausing your VPN during APKMirror downloads or updating apps in smaller batches rather than 20 apps at once.
 
 ---

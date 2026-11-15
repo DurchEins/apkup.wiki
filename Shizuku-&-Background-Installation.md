@@ -273,6 +273,16 @@ ApkUp will not crash and your downloaded update will not be lost! If ApkUp detec
 ### 3.9 Why does my phone recognize apps installed via Shizuku as "Installed from Google Play Store"?
 This is an intentional feature of ApkUp! When ApkUp installs an app via Shizuku, it passes the parameter `-i com.android.vending` (the official package identifier of the Google Play Store) to Android. Some apps otherwise refuse to run or display warnings if they detect they were updated outside the Play Store. Thanks to this attribution, all updated apps behave as if they came directly from the official store.
 
+---
+
+<a id="310-optional-root-installer-su-fallback"></a>
+### 3.10 How does the optional Root Installer (`su`) work alongside Shizuku?
+Starting with **v1.43.0+**, rooted devices (Magisk, KernelSU, or APatch) can optionally enable **Root Installer (`su`)** under **Setup ➔ Installation & Automation**:
+- **Smart Fallback or Standalone:** When both Shizuku and Root are enabled, ApkUp uses Shizuku first and seamlessly falls back to `su` if Shizuku was not restarted after a reboot. If Shizuku is disabled, ApkUp uses `su` directly for silent foreground and autonomous background updates (while excluding uninstalled Watchlist apps from unattended background installs).
+- **Pre-Install Integrity Verification & Origin Preservation:** Before opening a `pm install-create` session, `RootInstaller` verifies all staged base and split APKs via `ApkIntegrityVerifier` (fail-closed) and preserves the existing installer package origin (`-i`).
+- **Interactive Root Check Bottom Sheet:** Tapping the **Root Installer (`su`)** row opens the dedicated `RootSetupBottomSheet` where you can verify superuser availability live at any time. For security, importing a configuration backup resets `useRootInstaller` to `false` until you re-enable it on the device.
+- **Completely Optional:** On non-rooted phones, keep this option turned off and continue using Shizuku or the normal Android installer.
+
 [⬆️ Back to Table of Contents](#-table-of-contents)
 
 ---

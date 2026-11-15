@@ -102,8 +102,8 @@ ApkUp categorizes errors into two main groups:
 * **Symptom:** APKMirror download shows a browser fallback prompt or captcha notice.
 * **Cause:** Cloudflare bot mitigation detects automated scraping patterns or flags certain VPN/proxy IP ranges.
 * **Solution:**
-  * When Cloudflare challenge detection triggers, ApkUp gracefully opens the official APKMirror download page in your device browser.
-  * Complete the verification once in your browser to download the file directly, or switch to your mobile connection without VPN.
+  * When Cloudflare triggers a security check during a download, ApkUp automatically opens an in-app WebView so you can complete the verification directly inside the app; if the check still fails or runs in the background, ApkUp gracefully falls back to your device browser.
+  * Complete the verification once in the WebView or browser to continue the download, or switch to your mobile connection without VPN.
 
 ---
 

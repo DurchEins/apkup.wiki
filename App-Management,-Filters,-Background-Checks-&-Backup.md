@@ -59,6 +59,24 @@ You always stay in full control and can undo either choice with a single tap:
   - *"Manage skipped versions"*
 - **Via the "Apps" Tab:** Tap the **"Ignored"** filter chip at the top of the list. You will immediately see all hidden apps and can re-enable them right there.
 
+---
+
+### 1.2a Search, Sorting & Watching Uninstalled Apps (v1.43.1+)
+- **Instant Search & Flexible Sorting:** Both **Updates** and **Apps** feature live search alongside matching sort menus (*Name A–Z / Z–A*, *Source*, plus *Newest Release Date* in Updates and *Recently Updated* in Apps) with automatic scroll-to-top on changes.
+- **Watch Uninstalled Apps:** Tap the **`+`** button in the **Apps** top bar to follow an app that is not installed yet (by package ID and optional GitHub/GitLab/Codeberg URL). Tracked entries appear under the **Watched** filter chip and surface discovered releases in **Updates** with a **`Watched · New`** badge and a direct **Install** button.
+
+---
+
+### 1.2b Saving APKs (`Download/ApkUp/` or Custom Folder) & Batch ETA
+- **Save APK without Installing:** Inside any update's details sheet, tap **Save APK** to download standalone `.apk` installers or bundled `.apks` split archives directly into your public `Download/ApkUp/` folder (or a custom folder configured in **Setup ➔ Saved APK folder** via SAF). Every saved package passes cryptographic integrity and signature checks before export; if a configured SAF folder is unavailable, ApkUp falls back to `Download/ApkUp/` and notifies you via snackbar.
+- **Overall Batch Progress & ETA:** When updating or saving batches, the hero banner, queue sheet, and download notification show combined percentage, current speed, and estimated time remaining.
+
+---
+
+### 1.2c Offline Diagnostic & Update Log (Privacy-First & Opt-In Logcat)
+- Under **Setup ➔ Advanced Settings ➔ Diagnostic & Update Log**, you can save (`.txt`) or share a sanitized diagnostic report of recent update events.
+- **Opt-In Process Logcat:** Including ApkUp's own process `logcat` output is **disabled by default (opt-in checkbox)** for maximum privacy, and all known credential/token formats (`Bearer`, `Authorization: token`, `ghp_`/`github_pat_`, `glpat-`, `PRIVATE-TOKEN`, `Basic`, and Aurora `Auth=`/`aas_et/`) are automatically redacted before export. Temporary share files in `cacheDir/diagnostic_logs/` are automatically cleaned up.
+
 [⬆️ Back to Table of Contents](#-table-of-contents)
 
 ---
@@ -143,7 +161,7 @@ For periodic update checks, ApkUp never keeps a persistent background service ru
 ### 2.3 Persistent Update Snapshot Cache for Instant App Startup
 So that the app can immediately display the most recently discovered updates upon launch without waiting for a network scan, ApkUp saves a local **Update Snapshot** in private app storage after every successful check:
 - The snapshot contains all discovered updates along with their alternative sources and version metadata.
-- When ApkUp starts, this snapshot is loaded instantaneously and reconciled against the live state of the Android `PackageManager`: if an app was already updated manually or via the Play Store in the meantime, ApkUp automatically removes the completed update from the list right away.
+- When ApkUp starts (or when you switch between tabs), this cached snapshot is loaded instantaneously and preserved (`!hadCache`) without triggering an unwanted online re-scan, while reconciling against the live state of the Android `PackageManager`. You can pull down (*Pull-to-Refresh*) on the **Updates** tab at any time to trigger a fresh online scan.
 
 [⬆️ Back to Table of Contents](#-table-of-contents)
 
@@ -155,11 +173,10 @@ So that the app can immediately display the most recently discovered updates upo
 For exporting and importing settings, ApkUp uses the official **Android Storage Access Framework (SAF)**. As a result, ApkUp requires zero broad filesystem permissions (`READ_EXTERNAL_STORAGE` or `MANAGE_EXTERNAL_STORAGE`) — the app is granted read or write access strictly to the single `.json` file selected by the user.
 
 The exported JSON file stores:
-- Enabled update sources and filter settings (Alpha/Beta filters, system apps, architecture filters)
-- List of permanently ignored package names
-- List of skipped individual versions
-- Manually linked GitHub and GitLab repositories
-- Theme, display, and background check preferences
+- Enabled update sources, F-Droid repositories, watched apps, and filter settings (Alpha/Beta filters, system apps, architecture filters)
+- List of permanently ignored package names and skipped individual versions
+- Manually linked GitHub, GitLab, and Codeberg/Forgejo repositories (validated on import for `https://`, allowed hosts, and regex length limits)
+- Theme, display, and background check preferences *(Note: Personal access tokens stay encrypted on-device in Google Tink `AES-256-GCM` storage and are never exported in plaintext backups; importing a backup also resets `useRootInstaller` to `false` with a security notice so Root must be explicitly re-enabled on the device).*
 
 [⬆️ Back to Table of Contents](#-table-of-contents)
 

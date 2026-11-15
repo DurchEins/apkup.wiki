@@ -21,7 +21,7 @@ While Obtainium is an excellent tool for scraping open-source repositories direc
 
 | Feature | Obtainium | ApkUp |
 | :--- | :--- | :--- |
-| **Multi-Source Aggregation** | Scrapes specific URL | Aggregates Play Store, APKMirror, IzzyOnDroid, F-Droid, GitHub & GitLab |
+| **Multi-Source Aggregation** | Scrapes specific URL | Aggregates Play Store, APKMirror, IzzyOnDroid, Custom F-Droid, GitHub, GitLab & Codeberg |
 | **Automatic Fallback** | Manual link per app | Automatically finds newer releases from alternative reliable sources |
 | **Cryptographic Signature Defense** | Basic checksum check | Strict SHA-1 / SHA-256 Android certificate matching prevents tampering |
 | **Direct APKMirror Downloads** | Browser-dependent | Built-in high-speed scraper with `.apkm` split package extraction |
@@ -43,12 +43,14 @@ While Obtainium is an excellent tool for scraping open-source repositories direc
 ## 3. How to Import into ApkUp
 
 1. Open **ApkUp**.
-2. Tap the **Settings** tab.
-3. Open **Data & Backup** (or *Import / Export*).
-4. Select **Import Obtainium Backup** (`.json`).
-5. Choose your exported `obtainium_export.json` file in Android's system file picker.
-6. ApkUp parses all repository definitions, maps compatible project sources, and matches them against your installed applications.
-7. Switch to the **Updates** tab and pull down to refresh: ApkUp will now check for updates across all imported repositories!
+2. Tap the **Setup** tab and expand **Advanced Settings**.
+3. Scroll to **Data & Backup** and tap **Obtainium Import**.
+4. Choose your exported `obtainium_export.json` file in Android's system file picker.
+5. **Interactive Preview Sheet (v1.43.0+):** Review and toggle the detected items before applying:
+   * **Repo Links for Installed Apps:** Automatically matches installed package IDs against GitHub, GitLab, Codeberg/Forgejo, and asset regex rules.
+   * **Third-Party F-Droid Repositories:** Detects additional HTTPS F-Droid `/repo` or `/archive` URLs (including optional 64-character `?fingerprint=` pins) configured in Obtainium and lets you import them into ApkUp's unified F-Droid repository manager.
+   * **Watch Uninstalled Apps (Opt-In):** Lists any apps from the export that are not currently installed on your phone (unchecked by default so you only add watchlist apps you explicitly select).
+6. Tap **Import selected**, then switch to the **Updates** tab and pull down to refresh!
 
 ---
 
@@ -56,9 +58,10 @@ While Obtainium is an excellent tool for scraping open-source repositories direc
 
 ApkUp automatically parses and maps the following Obtainium entry types:
 * **GitHub Repositories:** Mapped to ApkUp's GitHub resolver (supports standard releases, pre-releases, and direct APK asset pattern matching).
-* **GitLab Projects:** Mapped to ApkUp's GitLab resolver (including multi-level subgroup hierarchies).
-* **F-Droid & IzzyOnDroid Links:** Mapped to ApkUp's high-efficiency Index V2 streaming feed.
-* **Direct APK Download URLs:** Supported for standalone projects.
+* **GitLab Projects:** Mapped to ApkUp's GitLab resolver (including multi-level subgroup hierarchies and self-hosted domains).
+* **Codeberg & Forgejo Repositories:** Mapped to ApkUp's Codeberg/Forgejo v1 resolver (supports `codeberg.org` and self-hosted Forgejo servers).
+* **F-Droid & IzzyOnDroid Links:** Mapped to ApkUp's high-efficiency Index V2 streaming feed and Custom F-Droid repository list.
+* **APK Filter Regex (`apkFilterRegEx`):** Automatically preserved from Obtainium entries when selecting release assets.
 
 ---
 

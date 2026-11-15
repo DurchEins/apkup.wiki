@@ -83,7 +83,7 @@ Once Shizuku shows *"Shizuku is running"*:
 4. When prompted by Shizuku, select **Allow all the time**.
 5. Test it: Go to the **Updates** tab, tap **Update All**, and watch ApkUp update your applications smoothly in the background!
 
-> **Tip:** In ApkUp **Settings ➔ System & Permissions**, tap **Battery Optimization** to open Android's background usage menu directly and switch ApkUp to **Unrestricted** to prevent OEM battery savers from interrupting background updates.
+> **Tip:** In ApkUp **Settings ➔ Advanced ➔ System & Permissions**, tap **Battery Optimization** to open Android's background usage menu directly and switch ApkUp to **Unrestricted** to prevent OEM battery savers from interrupting background updates. *(When all three system permissions are already granted, the System & Permissions section collapses automatically with an **"All granted"** badge — tap it anytime to inspect or adjust individual permissions.)*
 
 ---
 

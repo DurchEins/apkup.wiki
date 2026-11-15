@@ -4,12 +4,12 @@
 ---
 
 ### 📚 Core Guides
-* ⚡ **[1. Shizuku & Silent Install](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation)**
+* ⚡ **[1. Shizuku & Root Background Install](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation)**
   * [⚡ Quick Setup (Setting up Shizuku)](https://github.com/DurchEins/apkup/wiki/Setting-up-Shizuku)
 * 🌐 **[2. Update Sources & Signatures](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection)**
-  * [🔑 Configuring GitHub & GitLab Tokens](https://github.com/DurchEins/apkup/wiki/Configuring-GitHub-&-GitLab-Tokens)
-  * [📦 F-Droid & Index V2 Repositories](https://github.com/DurchEins/apkup/wiki/F-Droid-&-Index-V2-Repositories)
-* 🛠️ **[3. App Management & Backup](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup)**
+  * [🔑 Configuring GitHub, GitLab & Codeberg Tokens](https://github.com/DurchEins/apkup/wiki/Configuring-GitHub-&-GitLab-Tokens)
+  * [📦 F-Droid & Custom Repositories](https://github.com/DurchEins/apkup/wiki/F-Droid-&-Index-V2-Repositories)
+* 🛠️ **[3. App Management, Watchlist & Backup](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup)**
   * [🔄 Obtainium Migration & Sync Guide](https://github.com/DurchEins/apkup/wiki/Obtainium-Migration-&-Sync-Guide)
 
 ---
