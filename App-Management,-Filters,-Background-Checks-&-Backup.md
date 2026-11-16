@@ -103,6 +103,9 @@ You do not have to open ApkUp manually every day to check for new versions:
   - Every **2 days (48 hours)**
   - Once a week (**7 days**)
 - Whenever new updates are found, ApkUp sends a clean notification to your phone.
+- **Background Update Time Window (v1.44.0+):** Open **Setup ➔ Background Update Time Window** to either pause checks & auto-updates during quiet hours (e.g. `22:00 – 07:00`) or allow them only within a chosen window. If a scheduled run falls outside the window, ApkUp automatically schedules a one-time catch-up run at the next window start.
+- **Pre-Release Channels & Rollback Backups (v1.44.0+):** Open **Setup ➔ Include Pre-Releases** to enable individual channels (**Beta**, **RC**, **Alpha**, **Nightly**) globally or override them per app. With **Automatic Rollback Backups** enabled, ApkUp saves the previous APK in private storage (`2 GB` LRU limit) before updating so you can roll back from **Update History**.
+- **Import from App Watcher (v1.44.0+):** Open **Setup ➔ Import & Export ➔ Import from App Watcher** to import uninstalled apps (with their last-seen version) straight into your Watchlist.
 
 [⬆️ Back to Table of Contents](#-table-of-contents)
 
@@ -120,7 +123,7 @@ When you get a new smartphone or reinstall the app, you do not have to reconfigu
 - **📥 Restore a Backup (Import):**
   1. Open **ApkUp** on your new device **➔ Setup ➔ Backup & Restore**.
   2. Tap **"Import Configuration"**.
-  3. Select your saved `apkup-backup.json` file. All your sources, filters, ignored apps, and GitHub/GitLab links are restored immediately!
+  3. Select your saved `apkup-backup.json` file. All your sources, custom source priority order, pinned app assignments, filters, ignored apps, and GitHub/GitLab/Codeberg links are restored immediately!
 
 [⬆️ Back to Table of Contents](#-table-of-contents)
 

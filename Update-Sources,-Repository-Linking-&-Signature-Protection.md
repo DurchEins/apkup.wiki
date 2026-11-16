@@ -112,6 +112,10 @@ ApkUp already recognizes many popular open-source apps (like *NewPipe*, *Seal*, 
 4. Paste the full link to the GitHub/GitLab page (e.g., `https://github.com/TeamNewPipe/NewPipe`) or the shorthand (`TeamNewPipe/NewPipe`) into the field and tap **Save**.
 5. From now on, ApkUp will automatically check whether the developer has published a new release there during every update check!
 
+* **Configurable Source Priority & Per-App Source Pinning (v1.44.0+):**
+  * **Global Source Priority:** Open **Setup ➔ Source Priority** and reorder sources via long-press drag-and-drop or the up/down buttons to decide which source wins when multiple sources offer the same update.
+  * **Per-App Source Pinning:** Tap the pin action on an app in **Apps** or **Updates** to lock it to a preferred source (for example, always prefer GitHub over Play Store for a specific app). If the pinned source currently has no update, ApkUp automatically falls back to your global priority order.
+
 [⬆️ Back to Table of Contents](#-table-of-contents)
 
 ---
