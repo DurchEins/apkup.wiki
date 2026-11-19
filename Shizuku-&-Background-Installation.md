@@ -1,5 +1,7 @@
 # Shizuku & Silent Background Installations in ApkUp
 
+← Back to [Wiki Home](Home) · Beginner Walkthrough: [Setting up Shizuku](Setting-up-Shizuku)
+
 This document explains how to set up and how **Shizuku** and the background installation service work in ApkUp — explained in plain, everyday language in Part 1, followed by a deep-dive technical reference for power users and developers in Part 2.
 
 ---
@@ -61,6 +63,8 @@ For security reasons, Android does not allow regular apps to silently install ot
 <a id="13-step-by-step-guide-setting-up-shizuku-without-root"></a>
 <a name="13-step-by-step-guide-setting-up-shizuku-without-root"></a>
 ### 1.3 Step-by-Step Guide: Setting up Shizuku without Root
+
+> 💡 **New to Shizuku?** For a dedicated, screenshot-friendly beginner walkthrough, see **[Setting up Shizuku](Setting-up-Shizuku)**.
 On Android 11 and newer, you can set up Shizuku directly on your phone without a PC (see also the [official Shizuku user guide](https://shizuku.rikka.app/guide/setup/)):
 
 1. **Step 1 – Download Shizuku:**  
@@ -83,7 +87,7 @@ On Android 11 and newer, you can set up Shizuku directly on your phone without a
 <a id="14-enabling-shizuku-in-apkup-the-3-point-status-check"></a>
 <a name="14-enabling-shizuku-in-apkup-the-3-point-status-check"></a>
 ### 1.4 Enabling Shizuku in ApkUp (The 3-Point Status Check)
-Open **ApkUp** and navigate to the **Setup ➔ Installation & Permissions** tab. There you will see a clear status indicator with three checkpoints:
+Open **ApkUp** and navigate to **Setup ➔ Installation & Automation**. There you will see a clear status indicator with three checkpoints:
 
 | Status Checkpoint | Meaning | What to do if inactive? |
 | :--- | :--- | :--- |
@@ -299,3 +303,7 @@ Starting with **v1.43.0+**, rooted devices (Magisk, KernelSU, or APatch) can opt
 - 🤖 **Android Developer Documentation (Wireless Debugging):** [developer.android.com/tools/adb#wireless-android11-command-line](https://developer.android.com/tools/adb#wireless-android11-command-line)
 
 [⬆️ Back to Table of Contents](#-table-of-contents)
+
+---
+
+← Back to [Wiki Home](Home) | Related: [Setting up Shizuku](Setting-up-Shizuku) · [App Management, Filters, Background Checks & Backup](App-Management,-Filters,-Background-Checks-&-Backup)

@@ -1,5 +1,7 @@
 # 🔑 Configuring GitHub, GitLab & Codeberg Personal Access Tokens
 
+← Back to [Wiki Home](Home) · [Troubleshooting Rate Limits & Auth](Troubleshooting-Source-Errors#3-authentication--rate-limits-http-401-403-429)
+
 By default, ApkUp accesses public developer repositories on GitHub, GitLab, and Codeberg / Forgejo anonymously. However, for active users, private repositories, or hosts with strict rate limits, adding your own **Personal Access Token (PAT)** provides maximum reliability.
 
 ---
@@ -106,3 +108,7 @@ Your tokens are stored exclusively on your device in Android's private, sandbox-
 
 ### Can a token be revoked?
 Yes, at any time. Simply visit your GitHub, GitLab, or Codeberg token management settings and click **Revoke** or **Delete**.
+
+---
+
+← Back to [Wiki Home](Home) | Related: [Update Sources, Repository Linking & Signature Protection](Update-Sources,-Repository-Linking-&-Signature-Protection) · [Troubleshooting Source Errors](Troubleshooting-Source-Errors#3-authentication--rate-limits-http-401-403-429)

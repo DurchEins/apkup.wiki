@@ -1,6 +1,6 @@
 # 🔄 Obtainium Migration & Sync Guide
 
-Starting with **v1.40.0+**, ApkUp features native integration with [Obtainium](https://github.com/ImranR98/Obtainium) backups. This guide explains how to migrate your tracked applications from Obtainium to ApkUp, synchronize custom source repositories, and manage your full backup archives.
+ApkUp features native integration with [Obtainium](https://github.com/ImranR98/Obtainium) JSON exports so you can migrate your tracked apps, custom repository bindings, regex asset filters, and F-Droid repositories in seconds.
 
 ---
 
@@ -8,87 +8,65 @@ Starting with **v1.40.0+**, ApkUp features native integration with [Obtainium](h
 
 * [1. Why Migrate from Obtainium to ApkUp?](#1-why-migrate-from-obtainium-to-apkup)
 * [2. How to Export from Obtainium](#2-how-to-export-from-obtainium)
-* [3. How to Import into ApkUp](#3-how-to-import-into-apkup)
+* [3. How to Import into ApkUp (Interactive Preview)](#3-how-to-import-into-apkup-interactive-preview)
 * [4. Supported Source Types & Mapping](#4-supported-source-types--mapping)
 * [5. Signature Security & Overwrite Protection](#5-signature-security--overwrite-protection)
-* [6. Backing Up & Restoring ApkUp Configurations (SAF JSON)](#6-backing-up--restoring-apkup-configurations-saf-json)
+* [6. ApkUp Settings Backup & Restore](#6-apkup-settings-backup--restore)
 
 ---
 
 ## 1. Why Migrate from Obtainium to ApkUp?
 
-While Obtainium is an excellent tool for scraping open-source repositories directly, ApkUp combines open-source feeds with mainstream package ecosystems into a unified, lightweight updater:
-
 | Feature | Obtainium | ApkUp |
 | :--- | :--- | :--- |
-| **Multi-Source Aggregation** | Scrapes specific URL | Aggregates Play Store, APKMirror, IzzyOnDroid, Custom F-Droid, GitHub, GitLab & Codeberg |
-| **Automatic Fallback** | Manual link per app | Automatically finds newer releases from alternative reliable sources |
-| **Cryptographic Signature Defense** | Basic checksum check | Strict SHA-1 / SHA-256 Android certificate matching prevents tampering |
-| **Direct APKMirror Downloads** | Browser-dependent | Built-in high-speed scraper with `.apkm` split package extraction |
-| **Silent Background Updates** | Notification-driven | Native Shizuku IPC with automatic background scheduling (`WorkManager`) |
-| **Modern Jetpack Compose UI** | Flutter | 100% native Kotlin / Material Design 3 |
+| **Multi-Source Aggregation** | Scrapes a single configured URL | Combines Google Play, APKMirror, IzzyOnDroid, F-Droid, GitHub, GitLab & Codeberg |
+| **Source Priority & Fallback** | Manual link per app | Global **Source Priority** order + per-app **Source Pinning** with automatic fallback |
+| **Cryptographic Signature Defense** | Basic checks | Strict SHA-1 / SHA-256 certificate matching blocks mismatched updates |
+| **Direct APKMirror Downloads** | Browser-dependent | In-app resolver with Cloudflare WebView & `.apkm` split bundle extraction |
+| **Silent Background Updates** | Notification-driven | Native Shizuku IPC + optional Root (`su`), quiet hours time window & WorkManager |
+| **Native UI** | Flutter | 100% native Kotlin / Jetpack Compose Material 3 Expressive |
 
 ---
 
 ## 2. How to Export from Obtainium
 
 1. Open **Obtainium** on your Android device.
-2. Tap the **Settings** tab (gear icon).
-3. Scroll to **Import / Export**.
-4. Tap **Export Apps to JSON File**.
-5. Save the file (e.g., `obtainium_export.json`) to your device storage (such as your *Downloads* folder).
+2. Tap **Settings ➔ Import / Export**.
+3. Tap **Export Apps to JSON File** and save `obtainium_export.json` (e.g. to *Downloads*).
 
 ---
 
-## 3. How to Import into ApkUp
+## 3. How to Import into ApkUp (Interactive Preview)
 
-1. Open **ApkUp**.
-2. Tap the **Setup** tab and expand **Advanced Settings**.
-3. Scroll to **Data & Backup** and tap **Obtainium Import**.
-4. Choose your exported `obtainium_export.json` file in Android's system file picker.
-5. **Interactive Preview Sheet (v1.43.0+):** Review and toggle the detected items before applying:
-   * **Repo Links for Installed Apps:** Automatically matches installed package IDs against GitHub, GitLab, Codeberg/Forgejo, and asset regex rules.
-   * **Third-Party F-Droid Repositories:** Detects additional HTTPS F-Droid `/repo` or `/archive` URLs (including optional 64-character `?fingerprint=` pins) configured in Obtainium and lets you import them into ApkUp's unified F-Droid repository manager.
-   * **Watch Uninstalled Apps (Opt-In):** Lists any apps from the export that are not currently installed on your phone (unchecked by default so you only add watchlist apps you explicitly select).
-6. Tap **Import selected**, then switch to the **Updates** tab and pull down to refresh!
+1. Open **ApkUp ➔ Setup ➔ Backup & Restore ➔ Obtainium Import**.
+2. Select your `obtainium_export.json` file in Android's file picker.
+3. Review everything in the **Interactive Preview Sheet** before applying:
+   * **Repo Links for Installed Apps:** Matches installed package IDs to GitHub, GitLab, Codeberg/Forgejo, and `apkFilterRegEx` rules.
+   * **Third-Party F-Droid Repositories:** Detects custom HTTPS `/repo` or `/archive` URLs (including 64-character `?fingerprint=` pins) and imports them into ApkUp's unified F-Droid manager.
+   * **Watch Uninstalled Apps (Opt-In):** Lists uninstalled apps from the export (unchecked by default so you only add what you explicitly select to your **Watchlist**).
+4. Tap **Import selected**, then pull to refresh on the **Updates** tab!
 
 ---
 
 ## 4. Supported Source Types & Mapping
 
-ApkUp automatically parses and maps the following Obtainium entry types:
-* **GitHub Repositories:** Mapped to ApkUp's GitHub resolver (supports standard releases, pre-releases, and direct APK asset pattern matching).
-* **GitLab Projects:** Mapped to ApkUp's GitLab resolver (including multi-level subgroup hierarchies and self-hosted domains).
-* **Codeberg & Forgejo Repositories:** Mapped to ApkUp's Codeberg/Forgejo v1 resolver (supports `codeberg.org` and self-hosted Forgejo servers).
-* **F-Droid & IzzyOnDroid Links:** Mapped to ApkUp's high-efficiency Index V2 streaming feed and Custom F-Droid repository list.
-* **APK Filter Regex (`apkFilterRegEx`):** Automatically preserved from Obtainium entries when selecting release assets.
+* **GitHub Repositories:** Mapped to ApkUp's GitHub resolver (standard releases, pre-releases, and asset regex matching).
+* **GitLab Projects:** Mapped to ApkUp's GitLab resolver (including multi-level subgroups and self-hosted hosts).
+* **Codeberg & Forgejo Repositories:** Mapped to ApkUp's Codeberg/Forgejo v1 resolver (`codeberg.org` and self-hosted Forgejo).
+* **F-Droid & IzzyOnDroid Links:** Mapped to ApkUp's Index V2 streaming engine and F-Droid repository list.
+* **APK Filter Regex (`apkFilterRegEx`):** Automatically preserved from Obtainium entries.
 
 ---
 
 ## 5. Signature Security & Overwrite Protection
 
-When importing apps from Obtainium, security is paramount:
-
-* **Signature Verification Before Install:** Even if a custom repository offers an APK with a higher `versionCode`, ApkUp extracts the package certificate from the downloaded APK and verifies that it cryptographically matches the signature of the installed application on your device.
-* **Signature Conflict Warning:** If the developer changed their signing key or if the repository contains an incompatible variant, ApkUp flags the update with a prominent amber shield badge and blocks installation until you make an informed decision.
+Even when a custom repository offers a higher `versionCode`, ApkUp extracts the signing certificate from the downloaded APK and verifies it against the currently installed app before installation. Mismatches are flagged immediately to prevent `INSTALL_FAILED_UPDATE_INCOMPATIBLE` errors.
 
 ---
 
-## 6. Backing Up & Restoring ApkUp Configurations (SAF JSON)
+## 6. ApkUp Settings Backup & Restore
 
-ApkUp also provides complete native backup and restore capabilities:
+To back up or transfer your **ApkUp** configuration (including custom repo links, ignored apps, source priority, and preferences) to another phone via Android's Storage Access Framework (SAF), follow the full guide:
+👉 **[Guide: Backing up settings and restoring them on a new phone](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup#16-guide-backing-up-settings-and-restoring-them-on-a-new-phone)**
 
-### Creating an ApkUp Backup
-1. Go to **Settings ➔ Data & Backup ➔ Export Configuration**.
-2. Select a destination folder using Android's **Storage Access Framework (SAF)**.
-3. ApkUp exports your:
-   * Ignored / permanently hidden apps
-   * Version skips (`versionCode` pins)
-   * Custom repository links (GitHub, GitLab, custom URLs)
-   * General preferences (theme, Shizuku toggles, check intervals)
-   * Access token configurations (optional, securely flagged)
-
-### Restoring an ApkUp Backup
-1. Go to **Settings ➔ Data & Backup ➔ Import Configuration**.
-2. Select your previous `apkup_backup_*.json` file.
-3. Your preferences and custom sources are restored instantly.
+*(Note: Personal Access Tokens are stored encrypted on-device via Google Tink `AES-256-GCM` and are never exported in plaintext JSON backups.)*

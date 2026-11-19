@@ -1,71 +1,52 @@
 # 📖 Welcome to the Official ApkUp Wiki
 
-Welcome to the central knowledge base and documentation for **ApkUp**!  
-Every guide in this Wiki is crafted to serve both regular users and developers:
-- 🟢 **Part 1 (Explained Simply for Everyone):** Step-by-step instructions in plain, everyday language without technical jargon.
-- 💻 **Part 2 (Technical Documentation for Experts & Power Users):** Deep-dive explanations covering architecture, security mechanisms, cryptography, and Android system interfaces.
-- ❓ **Part 3 & 4 (Comprehensive FAQs, Troubleshooting & Self-Help):** Practical solutions for common real-world error codes, setup edge cases, and best practices.
+Welcome to the central knowledge base for **ApkUp** — an open-source, privacy-first Android app updater built with Kotlin, Jetpack Compose, and Material 3 Expressive.
+
+Every main guide is structured into clear layers:
+- 🟢 **Part 1 (Plain Language):** Everyday step-by-step instructions without technical jargon.
+- 💻 **Part 2 (Technical Deep Dive):** Architecture, cryptography, Android Binder IPC, and security guarantees.
+- ❓ **Part 3 (FAQ & Edge Cases):** Practical answers to common real-world questions.
 
 ---
 
-## 📚 Available Guides & Manuals
+## 🗺️ Recommended Reading Order
 
-### 1. [⚡ Shizuku & Silent Background Installations (plus Optional Root)](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation)
-- **For Beginners:** What is Shizuku, why does it save you from confirming every single update dialog manually, and how do you set it up in 2 minutes completely without Root — or enable the optional **Root Installer (`su`)** fallback on rooted devices?
-- **Quick Setup Guide:** [Setting up Shizuku](https://github.com/DurchEins/apkup/wiki/Setting-up-Shizuku) (Wireless Debugging, USB ADB, and Root walkthroughs).
-- **For Experts:** Dual-path installation pipeline (Shizuku Binder IPC + `su` fallback), `pm install-create -r -i com.android.vending` (Play Store attribution), batch ETA progress, and Android 14+ Background Activity Launch (BAL) resilience.
-- **OEM Troubleshooting:** Specific guides for Xiaomi / HyperOS, Samsung One UI, and OnePlus background optimizations.
-
----
-
-### 2. [🌐 Update Sources, Repository Linking & Signature Protection](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection)
-- **For Beginners:** Overview of all update sources (*Google Play Store, APKMirror, IzzyOnDroid, Custom F-Droid Repositories, GitHub, GitLab, Codeberg / Forgejo*), direct in-app downloads, how digital app signatures protect you against tampered updates, and how to link custom repositories with optional regex asset filters.
-- **For Experts:** Parallel multi-source aggregation, cryptographic SHA-1/SHA-256 certificate verification, FOSS build flavor preference, hardened `.apkm` split extraction (Zip-Slip protection), per-app APKMirror cooldowns, and automatic HTTP 429 session rotation for the Google Play Store.
-- **Self-Help Catalog:** What to do on `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, APKMirror `404 Not Found`, GitHub rate limits, or connection errors (`DNS`, `Timeout`, `HTTP 401/403/429/5xx`).
+### 1. [🌐 Update Sources, Repository Linking & Signature Protection](https://github.com/DurchEins/apkup/wiki/Update-Sources,-Repository-Linking-&-Signature-Protection)
+* **For Everyone:** How Google Play, APKMirror, F-Droid/IzzyOnDroid, GitHub, GitLab, and Codeberg/Forgejo work together, how global **Source Priority & Per-App Pinning** decide which source wins, how **Pre-Release Channels** and **Signature Verification** protect you, and how to link custom repositories.
+* **For Experts:** Parallel multi-source aggregation, SHA-1/SHA-256 certificate verification, `.apkm` split extraction (Zip-Slip protection), Aurora dispenser HTTP 429 rotation, and 3-tier repository resolution.
+* **Specialized Source Guides:**
+  * [📦 F-Droid & Index V2 Repositories](https://github.com/DurchEins/apkup/wiki/F-Droid-&-Index-V2-Repositories) — Streaming `index-v2.json`, incremental diffs (`RFC 7396`), built-in presets, and TOFU certificate pinning.
+  * [🔑 Configuring GitHub, GitLab & Codeberg Personal Access Tokens](https://github.com/DurchEins/apkup/wiki/Configuring-GitHub-&-GitLab-Tokens) — Raise GitHub limits from 60 to 5,000 requests/hour, enable GraphQL batching, access multi-level GitLab subgroups, and test tokens live.
 
 ---
 
-### 3. [🛠️ App Management, Watched Apps, Save APK, Filters & Backup](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup)
-- **For Beginners:** How to watch uninstalled apps (`+` / *Watched* filter), export single `.apk` or split `.apks` files to Downloads or a custom folder, search and sort Updates/Apps (including release date), skip builds, and transfer settings to a new phone.
-- **For Experts:** Package-wide exclusion vs. `versionCode` pinning, battery-friendly job scheduling via Android `WorkManager`, persistent update snapshot cache, offline sanitized diagnostic log export, and the JSON backup format via Storage Access Framework (SAF).
-- **Practical Help:** Why background notifications might not arrive (Android 13+ permission & OEM battery optimization) and how to safely edit the `.json` backup file in a text editor.
+### 2. [⚡ Shizuku & Silent Background Installations (plus Optional Root)](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation)
+* **For Everyone:** Why Android normally prompts for every update, how **Shizuku** enables one-tap batch updates and silent background installs without Root, and how the optional **Root Installer (`su`)** fallback works.
+* **Quick Setup:** [⚡ Setting up Shizuku](https://github.com/DurchEins/apkup/wiki/Setting-up-Shizuku) — Step-by-step walkthrough for Wireless Debugging (Android 11+), USB ADB, Root, and OEM battery settings (Xiaomi/HyperOS, Samsung, OnePlus).
+* **For Experts:** Dual-path installation pipeline (`Shizuku` ➔ `su` ➔ `PackageInstaller`), `pm install-create -r -i com.android.vending`, foreground services, and Android 14+ BAL resilience.
 
 ---
 
-### 4. [🔄 Obtainium Migration & Sync Guide](https://github.com/DurchEins/apkup/wiki/Obtainium-Migration-&-Sync-Guide)
-- **Migrating from Obtainium:** Complete walkthrough for importing your Obtainium setup (`obtainium_export.json`) via the interactive preview sheet into ApkUp with automatic source mapping (GitHub, GitLab, Codeberg, IzzyOnDroid, Custom F-Droid) and Watchlist suggestions for uninstalled apps.
-- **Conflict Resolution & Signatures:** How ApkUp verifies app certificates against currently installed packages before importing to prevent update failures.
-- **Cross-Sync & Backup:** Maintaining backups, JSON structure, and synchronizing between devices without losing custom repository links.
+### 3. [🛠️ App Management, Filters, Background Checks & Backup](https://github.com/DurchEins/apkup/wiki/App-Management,-Filters,-Background-Checks-&-Backup)
+* **For Everyone:** Skipping versions vs. ignoring apps, Watchlist & **App Watcher Import**, searching/sorting, exporting APKs (`.apk` / `.apkm`), **Background Update Time Windows**, **Rollback Backups**, **ApkUp Self-Updater Beta Opt-In**, and transferring settings via JSON backup.
+* **For Experts:** Package exclusion vs. `versionCode` pinning, Android `WorkManager` scheduling, persistent update snapshot cache, offline sanitized diagnostic logs, and Storage Access Framework (SAF) JSON security.
+* **Migration Guide:** [🔄 Obtainium Migration & Sync Guide](https://github.com/DurchEins/apkup/wiki/Obtainium-Migration-&-Sync-Guide) — Import Obtainium JSON exports with interactive preview, repo bindings, F-Droid repos, and Watchlist candidates.
 
 ---
 
-### 5. [📦 F-Droid & Index V2 Repositories](https://github.com/DurchEins/apkup/wiki/F-Droid-&-Index-V2-Repositories)
-- **Modern Streaming & Incremental Diffs:** How ApkUp processes modern F-Droid `index-v2.json` (`entry.jar`), incremental V2 diffs (`RFC 7396`), and `index-v1.jar` repositories via streaming JSON parsing with cryptographic JAR & SHA-256 verification.
-- **Unified Repository Manager & Presets:** Manage *IzzyOnDroid*, *Official F-Droid*, *NewPipe Repo*, *Guardian Project*, *microG Repo*, and custom third-party HTTPS F-Droid repositories in one unified Setup bottom sheet.
-- **SHA-256 & TOFU Certificate Pinning:** Pre-pinned official presets plus optional SHA-256 fingerprints with automatic Trust-on-First-Use (TOFU) pinning and status badges for custom repositories.
+### 4. [🚨 Troubleshooting Source Errors & Error Codes](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors)
+* **Instant Self-Help:** Direct solutions for every error badge and diagnostic code in ApkUp:
+  * [DNS Resolution Failed & Connection Timeouts](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors#dns-resolution-failed)
+  * [Authentication & Rate Limits (`HTTP 401 / 403 / 429`)](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors#auth-and-rate-limits)
+  * [APKMirror `404 Not Found` & Server Errors (`5xx`)](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors#server-errors)
+  * [APKMirror Cloudflare Challenges & Browser Fallback](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors#apkmirror-cloudflare)
+  * [Signature Conflicts (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`)](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors#signature-conflicts)
+  * [Custom Repository Linking & No Matching APK Asset](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors#custom-repo-linking)
 
 ---
 
-### 6. [🔑 Configuring GitHub, GitLab & Codeberg Personal Access Tokens](https://github.com/DurchEins/apkup/wiki/Configuring-GitHub-&-GitLab-Tokens)
-- **Overcoming Rate Limits & GraphQL Batching:** Raise GitHub's hourly rate limit from 60 to **5,000 requests per hour** and batch multiple GitHub repository checks into a single GraphQL request with a free Personal Access Token.
-- **GitLab & Codeberg / Forgejo Support:** Access private or enterprise repositories and multi-level GitLab subgroups (`group/subgroup/project`), plus `codeberg.org` and self-hosted Forgejo instances.
-- **One-Tap Token Verification:** How to use the built-in **Test Token** feature in ApkUp's source sheets to instantly confirm token validity.
-
----
-
-### 7. [🚨 Troubleshooting Source Errors & Error Codes](https://github.com/DurchEins/apkup/wiki/Troubleshooting-Source-Errors)
-- **Direct Error Resolution:** Instant explanation and self-help guides for every error badge shown in ApkUp:
-  - `DNS Resolution Failed` / `UnknownHostException`
-  - `Connection Timeout` / `SocketTimeoutException`
-  - `HTTP 401 Unauthorized` / `HTTP 403 Forbidden` / `HTTP 429 Too Many Requests`
-  - `HTTP 404 Not Found` & APKMirror variant indexing delays
-  - `INSTALL_FAILED_UPDATE_INCOMPATIBLE` (Signature Conflicts)
-  - `No matching release asset found` (Repository Linking)
-
----
-
-## 🔗 Quick Start & Project Links
-- 🏠 **[Back to the ApkUp Project Homepage (README)](https://github.com/DurchEins/apkup)**
-- 📦 **[Download the Latest ApkUp Version (GitHub Releases)](https://github.com/DurchEins/apkup/releases)**
-- 🐛 **[Report a Bug or Suggest a Feature (GitHub Issues)](https://github.com/DurchEins/apkup/issues)**
-- 🛡️ **[Security Policy (SECURITY.md)](https://github.com/DurchEins/apkup/blob/main/SECURITY.md)**
+## 🔗 Quick Project Links
+- 🏠 **[ApkUp GitHub Repository & README](https://github.com/DurchEins/apkup)**
+- 📦 **[Latest Releases & Checksums](https://github.com/DurchEins/apkup/releases)**
+- 🐛 **[Report a Bug or Request a Feature](https://github.com/DurchEins/apkup/issues)**
+- 🛡️ **[Security Policy (`SECURITY.md`)](https://github.com/DurchEins/apkup/blob/main/SECURITY.md)**

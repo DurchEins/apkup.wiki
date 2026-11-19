@@ -1,5 +1,7 @@
 # 📦 F-Droid & Index V2 Repositories in ApkUp
 
+← Back to [Wiki Home](Home) · [Troubleshooting Source Errors](Troubleshooting-Source-Errors#8-f-droid--izzyondroid--codeberg--forgejo-issues)
+
 Starting with **v1.40.0+**, ApkUp upgrades its F-Droid and community repository processing to the modern **F-Droid Index V2** specification (`index-v2.json`). This brings dramatic improvements in network efficiency, memory usage, and update accuracy.
 
 ---
@@ -8,8 +10,8 @@ Starting with **v1.40.0+**, ApkUp upgrades its F-Droid and community repository 
 
 * [1. What is F-Droid Index V2?](#1-what-is-f-droid-index-v2)
 * [2. Why the Upgrade from Index V1 (`index.xml`)?](#2-why-the-upgrade-from-index-v1-indexxml)
-* [3. Supported Community Repositories (IzzyOnDroid, Official F-Droid)](#3-supported-community-repositories-izzyondroid-official-f-droid)
-* [4. Adding Custom F-Droid Repositories](#4-adding-custom-f-droid-repositories)
+* [3. Supported Community Repositories](#3-supported-community-repositories)
+* [4. Managing Built-in & Custom F-Droid Repositories](#4-managing-built-in--custom-f-droid-repositories-v1431)
 * [5. Security, Signing Keys & Fingerprint Verification](#5-security-signing-keys--fingerprint-verification)
 
 ---
@@ -66,3 +68,7 @@ When fetching `entry.jar` (Index V2) or `index-v1.jar` (Index V1 fallback), ApkU
 
 ### Package Signature Isolation
 F-Droid builds packages with its own official signing keys, while developers signing their own releases (or packages from IzzyOnDroid / GitHub) use developer private keys. ApkUp enforces **cryptographic signature matching** before recommending or installing any update to ensure that Android does not reject the package with an `INSTALL_FAILED_UPDATE_INCOMPATIBLE` error.
+
+---
+
+← Back to [Wiki Home](Home) | Related: [Update Sources, Repository Linking & Signature Protection](Update-Sources,-Repository-Linking-&-Signature-Protection) · [Troubleshooting Source Errors](Troubleshooting-Source-Errors#8-f-droid--izzyondroid--codeberg--forgejo-issues)

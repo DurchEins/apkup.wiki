@@ -1,104 +1,81 @@
 # ⚡ Setting up Shizuku for Silent Updates
 
-[Shizuku](https://shizuku.rikka.app) allows ordinary apps like ApkUp to use system-level Android application management APIs directly—**without Root** and without having to tap "Install" and "Update" for every single package manually.
+[Shizuku](https://shizuku.rikka.app) lets **ApkUp** install updates silently in the background **without Root** — no more tapping "Install" and "Update" on 20 consecutive popups.
 
-This guide provides a quick setup walkthrough. For advanced architecture details, refer to the full [Shizuku & Background Installation Guide](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation).
+This page is the **quick setup checklist**. For the technical architecture, dual-path pipeline, and detailed FAQs, see the full **[Shizuku & Background Installation Guide](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation)**.
 
 ---
 
 ## 📑 Quick Navigation
 
 * [1. Why Use Shizuku with ApkUp?](#1-why-use-shizuku-with-apkup)
-* [2. Method A: Wireless Debugging (Android 11+, No PC Required)](#2-method-a-wireless-debugging-android-11-no-pc-required)
-* [3. Method B: Setup via PC / Mac (USB ADB)](#3-method-b-setup-via-pc--mac-usb-adb)
+* [2. Method A: Wireless Debugging (Android 11+, No PC)](#2-method-a-wireless-debugging-android-11-no-pc)
+* [3. Method B: PC / Mac (USB ADB)](#3-method-b-pc--mac-usb-adb)
 * [4. Method C: Rooted Devices](#4-method-c-rooted-devices)
-* [5. Granting Shizuku Permission to ApkUp](#5-granting-shizuku-permission-to-apkup)
-* [6. Device-Specific Quirks (Xiaomi / HyperOS, Samsung, OnePlus)](#6-device-specific-quirks-xiaomi--hyperos-samsung-oneplus)
+* [5. Connecting Shizuku in ApkUp](#5-connecting-shizuku-in-apkup)
+* [6. Device-Specific Battery & OEM Quirks](#6-device-specific-battery--oem-quirks)
 
 ---
 
 ## 1. Why Use Shizuku with ApkUp?
 
-Without Shizuku, Android requires user interaction for every APK installation: a system dialog pops up, requiring you to confirm each update one-by-one.
-
-With Shizuku enabled:
-* ✅ **Batch Updates:** Update 20 apps in one go with a single tap.
-* ✅ **Silent Background Installations:** When scheduled background checks find updates, ApkUp can download and install them silently while your screen is off.
-* ✅ **Split APKs (`.apkm` / App Bundles):** Multi-part split packages are merged and installed seamlessly via Android's PackageInstaller session API.
-* ✅ **Play Store Attribution:** Updates are tagged with Play Store installer metadata (`com.android.vending`) so Play Protect and in-app billing remain intact.
+* ✅ **One-Tap Batch Updates:** Update all apps with a single tap on *Update All*.
+* ✅ **Silent Background Installs:** Scheduled background checks can install updates automatically while your screen is off.
+* ✅ **Seamless `.apkm` / Split Bundles:** Multi-part app bundles install cleanly in one session.
+* ✅ **Play Store Attribution:** Preserves Play Store installer metadata (`com.android.vending`) so Play Protect and app checks work normally.
 
 ---
 
-## 2. Method A: Wireless Debugging (Android 11+, No PC Required)
-
-If your device runs Android 11 or newer and is connected to Wi-Fi:
+## 2. Method A: Wireless Debugging (Android 11+, No PC)
 
 1. Install **Shizuku** from Google Play, F-Droid, or [GitHub Releases](https://github.com/RikkaApps/Shizuku/releases).
-2. Enable Android **Developer Options**:
-   * Open Android **Settings ➔ About Phone**.
-   * Tap **Build Number** 7 times until you see *"You are now a developer!"*.
-3. Go to **Settings ➔ System ➔ Developer Options** (or search for *Developer Options*).
-4. Enable **Wireless Debugging** (toggle switch).
-5. Open the **Shizuku** app:
+2. Enable **Developer Options**: **Android Settings ➔ About Phone** ➔ tap **Build Number** 7 times.
+3. Connect your phone to Wi-Fi.
+4. Open **Shizuku**:
    * Under *Start via Wireless Debugging*, tap **Pairing**.
    * Tap **Developer Options** in the prompt.
-   * Under Wireless Debugging, tap **Pair device with pairing code**.
-   * Enter the 6-digit pairing code in the Shizuku notification prompt.
-6. Return to Shizuku and tap **Start**. Shizuku will start running in the background!
+   * Enable **Wireless Debugging**, tap its title to open its submenu, and tap **Pair device with pairing code**.
+   * Enter the 6-digit code in the Shizuku notification prompt.
+5. Return to Shizuku and tap **Start**.
 
-> **Tip:** You only need to pair once. After pairing, you simply tap *Start* whenever your device restarts (or automate it via Shizuku's auto-start setting).
+> **Tip:** You only pair once. After a phone reboot, simply open Shizuku and tap **Start** (takes ~3 seconds).
 
 ---
 
-## 3. Method B: Setup via PC / Mac (USB ADB)
+## 3. Method B: PC / Mac (USB ADB)
 
-For Android 10 or older, or if Wireless Debugging is unavailable:
-
-1. Enable **USB Debugging** under **Developer Options**.
-2. Connect your device to your computer via USB.
-3. Open a terminal / command prompt and run the following command provided in the Shizuku app:
+For Android 10 or if Wireless Debugging is unavailable:
+1. Enable **USB Debugging** in **Developer Options** and connect via USB.
+2. Run the command shown inside Shizuku:
    ```bash
    adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
    ```
-4. Shizuku will activate immediately.
 
 ---
 
 ## 4. Method C: Rooted Devices
 
-If your device is rooted with Magisk, KernelSU, or APatch:
-1. Open Shizuku.
-2. Tap **Start (for rooted devices)**.
-3. Grant Superuser permission in your root manager.
+If your device uses Magisk, KernelSU, or APatch:
+1. Open **Shizuku** ➔ tap **Start (for rooted devices)** and grant superuser permission.
+*(Alternatively, ApkUp also supports its own optional **Root Installer (`su`)** under **Setup ➔ Installation & Automation** — see [Section 3.10](https://github.com/DurchEins/apkup/wiki/Shizuku-&-Background-Installation#310-optional-root-installer-su-fallback).)*
 
 ---
 
-## 5. Granting Shizuku Permission to ApkUp
+## 5. Connecting Shizuku in ApkUp
 
-Once Shizuku shows *"Shizuku is running"*:
-
-1. Open **ApkUp**.
-2. Go to **Settings ➔ Installation Method**.
-3. Select **Shizuku (Silent Background Updates)**.
-4. When prompted by Shizuku, select **Allow all the time**.
-5. Test it: Go to the **Updates** tab, tap **Update All**, and watch ApkUp update your applications smoothly in the background!
-
-> **Tip:** In ApkUp **Settings ➔ Advanced ➔ System & Permissions**, tap **Battery Optimization** to open Android's background usage menu directly and switch ApkUp to **Unrestricted** to prevent OEM battery savers from interrupting background updates. *(When all three system permissions are already granted, the System & Permissions section collapses automatically with an **"All granted"** badge — tap it anytime to inspect or adjust individual permissions.)*
+1. Open **ApkUp ➔ Setup ➔ Installation & Automation**.
+2. Enable **Use Shizuku for background installations**.
+3. Tap **Allow all the time** in the Shizuku permission prompt.
+4. In **Setup ➔ System & Permissions**, set **Battery Optimization** for both **ApkUp** and **Shizuku** to **Unrestricted** so background updates aren't killed. *(When all system permissions are granted, the permissions card collapses automatically to "All granted" — tap it anytime to inspect.)*
 
 ---
 
-## 6. Device-Specific Quirks (Xiaomi / HyperOS, Samsung, OnePlus)
+## 6. Device-Specific Battery & OEM Quirks
 
-### Xiaomi / Redmi / POCO (MIUI & HyperOS)
-* **Crucial Setting:** In **Developer Options**, you **must enable** both:
-  1. *USB Debugging*
-  2. **USB Debugging (Security Settings)** (requires SIM card insertion on MIUI).
-  Without this toggle enabled, MIUI blocks apps from executing install commands via ADB!
-
-### Samsung (One UI)
-* Samsung aggressively puts background processes into deep sleep.
-* Go to **Settings ➔ Apps ➔ Shizuku ➔ Battery** and set it to **Unrestricted**.
-* Under **Apps ➔ ApkUp ➔ Battery**, also set battery usage to **Unrestricted** to ensure background update checks run on schedule.
-
-### OnePlus / OPPO / Realme (ColorOS / OxygenOS)
-* Disable "Auto-freeze" or "Background execution limit" for both Shizuku and ApkUp in system battery settings.
+* **Xiaomi / Redmi / POCO (MIUI & HyperOS):**
+  * Enable both *USB Debugging* **and** **USB Debugging (Security Settings)** in Developer Options.
+  * If the Shizuku pairing code input doesn't expand in the notification, switch **Notification shade** style from *MIUI* to **Android** temporarily.
+* **Samsung (One UI):**
+  * Set Battery to **Unrestricted** for both **Shizuku** and **ApkUp** under **Settings ➔ Apps**.
+* **OnePlus / OPPO / Realme (ColorOS / OxygenOS):**
+  * Disable *Auto-freeze* / *Background execution limits* for both **Shizuku** and **ApkUp**.
