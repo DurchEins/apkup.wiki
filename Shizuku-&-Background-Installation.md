@@ -108,6 +108,8 @@ Since version **v1.32**, ApkUp includes a dedicated background download service 
 - When you start a large update or tap *"Update All"*, you can immediately minimize ApkUp, use other apps, or lock your screen.
 - In your notification shade, you can always see which app is currently downloading, complete with a percentage progress bar and a **"Cancel"** button.
 - **With Shizuku:** Apps finish installing silently even while your screen is turned off.
+- **Open-App & Recents Protection (`v1.52.0+`):** Under **Setup ➔ Automation**, you can defer Smart Auto-Updates while an app is open on screen or still present in Recent Apps. The verified APK stays cached and installs automatically once the app is closed, and large batches with 20+ apps continue automatically across chunks until all pending updates finish.
+- **Play Integrity & Shizuku-Offline Safeguard (`v1.52.0+`):** Smart Auto-Updates automatically skip apps protected by strict Google Play Automatic Integrity Protection (Pairip), and manual installs warn you before updating Play-origin apps while Shizuku/Root is stopped so their `com.android.vending` installer attribution is not accidentally overwritten.
 - **Without Shizuku:** As soon as the background download finishes, ApkUp sends you a notification (*"Ready to install"*) that you simply tap once to confirm.
 
 [⬆️ Back to Table of Contents](#-table-of-contents)

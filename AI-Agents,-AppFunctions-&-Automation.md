@@ -41,7 +41,7 @@ Long-pressing the **ApkUp** icon on your launcher gives quick one-tap access to 
 | Shortcut ID | Short Label | Deep Link URI | Notes |
 | :--- | :--- | :--- | :--- |
 | `check_updates` | *Check updates* | `apkup://updates/check` | Opens Updates and triggers an immediate update check (always works, no AI opt-in required). |
-| `open_updates` | *Updates* | `apkup://updates` | Opens the Updates tab (always works, no AI opt-in required). |
+| `open_settings` | *Settings* | `apkup://settings` | Opens ApkUp Setup / Settings (always works, no AI opt-in required). |
 | `open_apps` | *Apps* | `apkup://apps` | Opens your installed apps list (always works, no AI opt-in required). |
 | `open_watchlist` | *Watched* | `apkup://watchlist` | Opens your Watched apps list (always works, no AI opt-in required). |
 
